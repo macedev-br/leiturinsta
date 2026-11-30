@@ -1,0 +1,4 @@
+{
+  "_ajuda": "Para mostrar os últimos posts no site: salve a imagem do post em assets/img/instagram/, e acrescente um item em posts com url (link do post), imagem (nome do arquivo) e alt (descrição curta). Só publique imagens autorizadas. Veja docs/COMO-PUBLICAR.md.",
+  "posts": []
+}

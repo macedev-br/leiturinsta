@@ -1,0 +1,89 @@
+---
+titulo: {{nome_marca}}, projeto de leitura e escrita de {{nome_pessoa}}
+descricao: {{descricao}}
+palco: sim
+---
+<section class="cena hero" data-cena="0" aria-labelledby="h-hero">
+  <div class="envelope">
+    <div class="cena-texto">
+      <h1 id="h-hero"><span class="l"><span>Leitura que empodera.</span></span><span class="l"><span>Escrita que transforma.</span></span></h1>
+      <p class="lide">{{nome_pessoa}} é professora de Língua Portuguesa em Parelhas, no Rio Grande do Norte. Ela coordena o {{nome_marca}}, projeto que nasceu do <em>Cenas em Movimentos</em> e põe a voz dos estudantes em cena.</p>
+      <div class="botoes">
+        <a class="botao" href="{{instagram_url}}" rel="noopener">Seguir no Instagram</a>
+        <a class="botao botao--linha" href="#origem">Ver como começou</a>
+      </div>
+      <p class="hero-info">Vencedora nacional da Olimpíada de Língua Portuguesa em 2021 e em 2026.</p>
+    </div>
+  </div>
+</section>
+
+<div id="origem"></div>
+<section class="cena cena--origem" data-cena="0.35" aria-labelledby="h-o1">
+  <div class="envelope"><div class="cena-texto" data-revelar>
+    <h2 id="h-o1">Cenas em Movimentos</h2>
+    <p class="lide">Antes do {{nome_marca}}, houve o Cenas em Movimentos. Estudantes de Parelhas gravaram em vídeo e em áudio os textos que liam e escreviam.</p>
+  </div></div>
+</section>
+<section class="cena cena--origem" data-cena="0.75" aria-labelledby="h-o2">
+  <div class="envelope"><div class="cena-texto" data-revelar>
+    <h2 id="h-o2">Da gravação para a página</h2>
+    <p class="lide">Cada gravação foi ouvida e transcrita. A fala virou texto, e o texto ganhou página.</p>
+  </div></div>
+</section>
+<section class="cena cena--origem" data-cena="1.05" aria-labelledby="h-o3">
+  <div class="envelope"><div class="cena-texto" data-revelar>
+    <h2 id="h-o3">Hoje, {{nome_marca}}</h2>
+    <p class="lide">O projeto cresceu, ganhou um perfil no Instagram e segue com a mesma ideia: a voz dos estudantes em cena. {{nome_pessoa}} coordena.</p>
+  </div></div>
+</section>
+
+<section class="cena" id="trajetoria" data-cena="1.25" aria-labelledby="h-traj">
+  <div class="envelope">
+    <div class="cena-texto" data-revelar>
+      <h2 id="h-traj">Vencedora nacional em 2021 e em 2026</h2>
+      <p>A Olimpíada de Língua Portuguesa reconhece, em todo o país, o trabalho de professores e estudantes de escolas públicas com leitura e escrita. {{nome_pessoa}} participa desde a primeira edição, em 2008.</p>
+    </div>
+    <div class="quadros">
+{{{lista_reconhecimentos}}}
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="projeto" data-cena="1.5" aria-labelledby="h-proj">
+  <div class="envelope">
+    <div class="cena-texto" data-revelar>
+      <h2 id="h-proj">{{nome_marca}}: voz estudantil em cena</h2>
+      <p>No Instagram, o projeto reúne o que as turmas leem, escrevem e apresentam, como a Expo Barão e a Potter Week. Os destaques do perfil mostram por onde começar.</p>
+    </div>
+    <div class="destaques">
+{{{lista_destaques}}}
+    </div>
+{{{bloco_posts}}}
+  </div>
+</section>
+
+<section class="cena" id="textos" data-cena="1.72" aria-labelledby="h-txt">
+  <div class="envelope">
+    <div class="cena-texto" data-revelar>
+      <h2 id="h-txt">Textos e publicações</h2>
+      <p>Relatos, capítulos e artigos assinados por {{nome_pessoa}}, com link para ler cada um.</p>
+    </div>
+    <div class="obras" data-revelar>
+{{{lista_textos_home}}}
+    </div>
+    <div class="botoes"><a class="botao botao--linha" href="textos/">Ver todos os textos</a></div>
+  </div>
+</section>
+
+<section class="cena contato" id="contato" data-cena="2" aria-labelledby="h-cont">
+  <div class="envelope"><div class="cena-texto" data-revelar>
+    <h2 id="h-cont">Quer conversar?</h2>
+    <p class="lide">O caminho mais rápido é o Instagram. É lá que o {{nome_marca}} responde.</p>
+    <div class="botoes">
+      <a class="botao" href="{{instagram_mensagem}}" rel="noopener">Mandar mensagem</a>
+      <a class="botao botao--linha" href="{{instagram_url}}" rel="noopener">Ver o perfil</a>
+{{{botao_whatsapp}}}
+    </div>
+    <p class="contato-nota">Parelhas, Rio Grande do Norte.</p>
+  </div></div>
+</section>
