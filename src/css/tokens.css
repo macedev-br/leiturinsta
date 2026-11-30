@@ -1,0 +1,72 @@
+/* Fontes locais (licença OFL em assets/fonts/licencas) */
+@font-face{font-family:"Bricolage Grotesque";src:url(../assets/fonts/bricolage-grotesque-latin-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(../assets/fonts/bricolage-grotesque-latin-700.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Bitter;src:url(../assets/fonts/bitter-latin-wght.woff) format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Bitter;src:url(../assets/fonts/bitter-latin-wght-italic.woff) format("woff");font-weight:100 900;font-style:italic;font-display:swap}
+
+/* Tema claro: papel frio, tinta azul-petróleo, amarelo de caixa de filme, vermelho de gravação */
+:root{
+  --papel:#F3F5F4;
+  --papel-2:#E4EAE8;
+  --tinta:#0D2230;
+  --tinta-2:#3B5264;
+  --amarelo:#F2B300;
+  --vermelho:#D93A2E;
+  --linha:rgba(13,34,48,.2);
+  --foco:#0D2230;
+
+  /* cores lidas pelo palco 3D */
+  --p3-corpo:#0D2230;
+  --p3-pagina:#FFFFFF;
+  --p3-traco:#0D2230;
+  --p3-madeira:#EBCF9F;
+  --p3-metal:#9CAEB9;
+  --p3-grafite:#0D2230;
+
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-texto:Bitter,Georgia,"Times New Roman",serif;
+
+  --gut:clamp(1.25rem,4vw,3rem);
+  --largura:78rem;
+  --medida:35rem;
+  --raio:.5rem;
+
+  --t-p:.9375rem;
+  --t-0:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --t-1:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --t-2:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);
+  --t-3:clamp(2.25rem,1.4rem + 3.2vw,4.25rem);
+  --t-4:clamp(2.75rem,1.4rem + 5.6vw,6.25rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+
+/* Tema escuro: automático pelo sistema, ou escolhido no botão (data-theme) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="claro"]){
+    --papel:#0A1B26;
+    --papel-2:#122A3A;
+    --tinta:#EDF1EF;
+    --tinta-2:#A9BAC5;
+    --linha:rgba(237,241,239,.22);
+    --foco:#F2B300;
+    --p3-corpo:#E7EDEB;
+    --p3-pagina:#E3E9E6;
+    --p3-traco:#EDF1EF;
+    --p3-grafite:#0D2230;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="escuro"]{
+  --papel:#0A1B26;
+  --papel-2:#122A3A;
+  --tinta:#EDF1EF;
+  --tinta-2:#A9BAC5;
+  --linha:rgba(237,241,239,.22);
+  --foco:#F2B300;
+  --p3-corpo:#E7EDEB;
+  --p3-pagina:#E3E9E6;
+  --p3-traco:#EDF1EF;
+  --p3-grafite:#0D2230;
+  color-scheme:dark;
+}
