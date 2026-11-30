@@ -149,3 +149,13 @@ main{position:relative;z-index:1}
 @media (max-width:50rem){.lateral{position:static}}
 .dados div{grid-template-columns:6.5rem 1fr}
 .blog li{padding:.75rem 0;border-bottom:1px solid var(--linha)}
+
+/* Galeria: fotos em cartela de filme, com rolagem horizontal */
+.galeria{display:flex;gap:1rem;margin-top:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
+.foto{flex:0 0 min(80%,26rem);scroll-snap-align:start}
+.foto-moldura{position:relative;border:2px solid var(--tinta);border-radius:.35rem;padding:1.6rem .6rem;background:var(--tinta)}
+.foto-moldura img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.15rem}
+.foto-moldura::before,.foto-moldura::after{content:"";position:absolute;left:0;right:0;height:.7rem;background:var(--papel);-webkit-mask:repeating-linear-gradient(90deg,#000 0 .9rem,transparent .9rem 1.5rem);mask:repeating-linear-gradient(90deg,#000 0 .9rem,transparent .9rem 1.5rem);-webkit-mask-position:.5rem 0;mask-position:.5rem 0}
+.foto-moldura::before{top:.45rem}
+.foto-moldura::after{bottom:.45rem}
+.foto figcaption{margin-top:.6rem;font-size:var(--t-p);color:var(--tinta-2);line-height:1.45}

@@ -17,6 +17,8 @@
 | Potter Week 2023 e 2024 no IFPB Santa Luzia; em 2024 também na EE Barão do Rio Branco, com o Clube Entrelinhas; parceria do @leiturinsta com @potter_weekifpb | Mesmo artigo |
 | Instagram @leiturinsta, coordenado por ela; destaques ENEM, 2026, Crônica, Biografia, Poesia, Expo Barão, Livros | Perfil público, 29/11/2026 |
 
+| Dissertação de mestrado (PROFLETRAS/UFRN) | Link do repositório institucional, que está na bio do Instagram dela: https://repositorio.ufrn.br/items/d4a22630-ad04-4560-8102-838800395dc5 (o site da UFRN bloqueia leitura automática; título, ano e orientador **não foram lidos** e não estão no site) |
+
 ## Informado pelo Lucas (sem fonte pública)
 
 | Fato | Como está no site | Ação |
@@ -29,7 +31,7 @@
 - Nome: o perfil exibe "Cenas em Movimento" (singular); o site usa **Movimentos** (plural), como o Lucas pediu. Confirmar o nome oficial.
 - Domínio: registrar leiturinsta.com.br (o nome do projeto é Leiturinsta).
 - Título do relato de 2026, escola, turma e medalha.
-- Título e ano da dissertação (o link da bio do Instagram aponta para um item do repositório da UFRN que não consegui abrir).
+- Título, ano e orientador da dissertação: o site mostra só "Dissertação de mestrado no PROFLETRAS, UFRN" com o link. Mande o título e o ano para entrarem na página Textos (`src/content/textos.json`).
 - Autorização de imagem (menores) antes de qualquer foto no site.
 - WhatsApp com 9 dígitos e consentimento para exibir.
 - Cerimônia de 15/12/2026 em Brasília: não entrou no site; só incluir com fonte oficial.

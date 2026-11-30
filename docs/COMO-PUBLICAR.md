@@ -37,6 +37,21 @@ O Instagram não oferece mais um feed aberto sem conta de desenvolvedor, então 
 
 3. Só use fotos autorizadas por escrito pelos responsáveis quando houver menores.
 
+## Fotos em cartela de filme
+
+Em `src/content/galeria.json`, acrescente fotos (salve em `assets/img/galeria/`, largura de 1200 px, .jpg):
+
+```json
+{ "fotos": [ { "imagem": "expo-barao.jpg", "alt": "Estudantes na Expo Barão", "legenda": "Expo Barão, 2026" } ] }
+```
+
+Elas aparecem na seção do projeto, com rolagem para o lado. O `alt` descreve a foto para quem usa leitor de tela.
+
+## Imagem ao compartilhar
+
+- **Site:** WhatsApp, Instagram e redes mostram `assets/brand/og.png` (1200 x 630). Ela só funciona com o endereço completo definido em `url` no `site.config.json` (já está com o do GitHub Pages; troque ao registrar o domínio). Se a imagem não atualizar, force a leitura em https://developers.facebook.com/tools/debug/ (vale também para o WhatsApp).
+- **Repositório no GitHub:** a imagem é enviada à mão. Em Settings > General, role até **Social preview**, clique em **Edit > Upload an image** e escolha `assets/brand/social-repositorio.png`.
+
 ## Textos do blog
 
 Crie `src/content/posts/nome-do-texto.md`:

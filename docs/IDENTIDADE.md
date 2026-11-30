@@ -6,16 +6,17 @@ Redesenhada em vetor a partir da imagem original (150 x 150 px, raster): **rolo 
 
 | Arquivo | Uso |
 |---|---|
-| `assets/brand/marca.svg` | Logo completa com o castelo ao fundo (igual ao original) |
+| `assets/brand/marca.svg` | Logo em traço, sem fundo, quadrada, em `currentColor` |
 | `assets/brand/marca-linha.svg` | Só o traço, em `currentColor`. Usada no cabeçalho, rodapé e como reserva do 3D |
 | `assets/brand/marca-escura.svg` | Traço branco sobre azul-petróleo, quadrado (avatar, ícone de app) |
 | `assets/brand/marca-horizontal.svg` | Traço mais o nome "Leiturinsta" em curvas |
 | `assets/brand/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icone-512.png` | Ícones. O favicon usa só rolo e lápis, porque o livro some em 16 px |
-| `assets/brand/og.png` | Imagem de pré-visualização (1200 x 630) para WhatsApp, Instagram e redes |
+| `assets/brand/og.png` | Imagem de pré-visualização do site (1200 x 630) para WhatsApp, redes e buscas |
+| `assets/brand/social-repositorio.png` | Imagem do repositório no GitHub (1280 x 640) |
 
 Para regerar os SVGs: `python3 tools/gerar-marca.py` (o nome em curvas precisa do pacote `fontTools`).
 
-Atenção: o castelo ao fundo da logo original lembra uma cena de Harry Potter, franquia de terceiros. A versão com castelo (`marca.svg`) existe para ficar igual ao original; para uso institucional, prefira `marca-linha.svg` ou `marca-escura.svg`.
+Sem fundo definido: o castelo da imagem antiga vinha de uma campanha da Potter Week (franquia de terceiros) e não faz parte da marca. Por isso a logo é só o traço, sobre fundo claro ou escuro conforme o uso.
 
 ## Cores
 
