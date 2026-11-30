@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/og.png" alt="Leiturinsta: rolo de filme, lápis e livro aberto" width="720"></p>
+
 # Leiturinsta
 
 Site do projeto **Leiturinsta**, coordenado pela professora **Juliana Nóbrega** (Parelhas, RN). Nasceu do *Cenas em Movimentos*.

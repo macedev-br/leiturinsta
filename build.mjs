@@ -85,6 +85,7 @@ const reconhecimentos = await lerJSON("reconhecimentos.json");
 const destaques = await lerJSON("destaques.json");
 const textos = await lerJSON("textos.json");
 const insta = await lerJSON("instagram.json");
+const galeria = await lerJSON("galeria.json");
 
 const htmlReconhecimentos = reconhecimentos.map((r, i) => `      <article class="quadro" data-revelar style="--i:${i}">
         <p class="quadro-ano">${esc(r.ano)}</p>
@@ -112,6 +113,17 @@ for (const p of insta.posts || []) {
 }
 const blocoPosts = posts.length
   ? `    <h3 class="subtitulo" data-revelar>Últimos posts</h3>\n    <div class="posts">\n` + posts.slice(0, 6).map((p, i) => `      <a href="${esc(p.url)}" rel="noopener" data-revelar style="--i:${i}"><img src="assets/img/instagram/${esc(p.imagem)}" alt="${esc(p.alt || "Post do Instagram")}" loading="lazy" decoding="async" width="400" height="400"></a>`).join("\n") + "\n    </div>"
+  : "";
+
+/* galeria de fotos em quadros de filme (só entram fotos que existem) */
+const fotos = [];
+for (const f of galeria.fotos || []) {
+  if (!f.imagem || !existsSync(P("assets", "img", "galeria", f.imagem))) { avisos.push(`galeria.json: imagem "${f.imagem}" não encontrada em assets/img/galeria/. Foto ignorada.`); continue; }
+  if (!f.alt) avisos.push(`galeria.json: "${f.imagem}" está sem alt (descrição). Preencha para leitores de tela.`);
+  fotos.push(f);
+}
+const blocoGaleria = fotos.length
+  ? `    <h3 class="subtitulo" data-revelar>Em cena</h3>\n    <div class="galeria" role="list">\n` + fotos.map((f, i) => `      <figure class="foto" role="listitem" data-revelar style="--i:${i}"><div class="foto-moldura"><img src="assets/img/galeria/${esc(f.imagem)}" alt="${esc(f.alt || "")}" loading="lazy" decoding="async" width="1200" height="800"></div>${f.legenda ? `<figcaption>${esc(f.legenda)}</figcaption>` : ""}</figure>`).join("\n") + "\n    </div>"
   : "";
 
 /* textos do blog em Markdown */
@@ -173,7 +185,7 @@ async function pagina({ saida, profund, meta, corpo, extra = {} }) {
   const vars = {
     ...base, raiz,
     reconhecimentos_dummy: "",
-    lista_reconhecimentos: htmlReconhecimentos, lista_destaques: htmlDestaques, bloco_posts: blocoPosts,
+    lista_reconhecimentos: htmlReconhecimentos, lista_destaques: htmlDestaques, bloco_posts: blocoPosts, bloco_galeria: blocoGaleria,
     lista_textos: textos.map(itemTexto).join("\n"), lista_textos_home: textos.map(itemTexto).join("\n"),
     lista_posts_blog: postsMd.length ? `<div class="secao"><h2>Textos do blog</h2><ul class="blog">${postsMd.map((p) => `<li><a href="${raiz}textos/${esc(p.slug)}/">${esc(p.titulo)}</a> <span class="meta">${esc(dataBR(p.data))}</span></li>`).join("")}</ul></div>` : "",
     botao_whatsapp: zapOk ? `      <a class="botao botao--linha" href="${zapUrl}" rel="noopener">${iconeZap}WhatsApp</a>` : "",
@@ -188,7 +200,7 @@ async function pagina({ saida, profund, meta, corpo, extra = {} }) {
   vars.atual_sobre = meta.id === "sobre" ? ' aria-current="page"' : ""; vars.atual_textos = meta.id === "textos" ? ' aria-current="page"' : "";
   const urlPag = urlSite ? urlSite + saida.replace(/index\.html$/, "").replace(/404\.html$/, "") : "";
   vars.meta_canonico = urlSite && !/404/.test(saida) ? `<link rel="canonical" href="${esc(urlPag)}">\n<meta property="og:url" content="${esc(urlPag)}">` : "";
-  vars.meta_imagem = urlSite && imagemOg ? `<meta property="og:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">\n<meta name="twitter:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">` : "";
+  vars.meta_imagem = urlSite && imagemOg ? `<meta property="og:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">\n<meta name="twitter:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Logo do Leiturinsta: rolo de filme, lápis e livro aberto">` : "";
   vars.jsonld = meta.id === "inicio" ? jsonld : "";
   vars.palco = meta.palco ? render(palcoTpl, vars) : "";
   vars.script_palco = meta.palco ? `<script src="${raiz}js/palco.js?v=${versao}" defer></script>` : "";
