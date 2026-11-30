@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{titulo_pagina}}</title>
+<meta name="description" content="{{descricao_pagina}}">
+<meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1B26" media="(prefers-color-scheme: dark)">
+{{{meta_canonico}}}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{nome_marca}}">
+<meta property="og:title" content="{{titulo_pagina}}">
+<meta property="og:description" content="{{descricao_pagina}}">
+{{{meta_imagem}}}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{raiz}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{raiz}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{raiz}}apple-touch-icon.png">
+<link rel="preload" href="{{raiz}}assets/fonts/bricolage-grotesque-latin-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="{{raiz}}assets/fonts/bitter-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{{raiz}}css/site.css?v={{versao}}">
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="claro"||t==="escuro")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+{{{jsonld}}}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-in">
+    <a class="marca" href="{{raiz}}" aria-label="{{nome_marca}}, página inicial">{{{marca_inline}}}<span>{{nome_marca}}</span></a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="{{raiz}}sobre/"{{{atual_sobre}}}>Sobre</a></li>
+        <li><a href="{{raiz}}#projeto">Projeto</a></li>
+        <li><a href="{{raiz}}textos/"{{{atual_textos}}}>Textos</a></li>
+        <li><a href="{{raiz}}#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="tema" type="button" aria-label="Alternar entre tema claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </div>
+</header>
+{{{palco}}}
+<main id="conteudo">
+{{{conteudo}}}
+</main>
+<footer class="rodape">
+  <div class="pelicula" aria-hidden="true"></div>
+  <div class="envelope rodape-in">
+    <div>
+      <a class="marca" href="{{raiz}}" aria-label="{{nome_marca}}, página inicial">{{{marca_inline_rodape}}}<span>{{nome_marca}}</span></a>
+      <p>{{slogan}} Projeto coordenado por {{nome_pessoa}}, professora de Língua Portuguesa em Parelhas, Rio Grande do Norte.</p>
+    </div>
+    <div>
+      <h2>Páginas</h2>
+      <ul>
+        <li><a href="{{raiz}}">Início</a></li>
+        <li><a href="{{raiz}}sobre/">Sobre</a></li>
+        <li><a href="{{raiz}}textos/">Textos</a></li>
+        <li><a href="{{raiz}}#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <ul>
+        <li><a href="{{instagram_url}}" rel="noopener">Instagram @{{instagram_usuario}}</a></li>
+        <li><a href="{{instagram_mensagem}}" rel="noopener">Mensagem direta</a></li>
+        {{{rodape_whatsapp}}}
+      </ul>
+    </div>
+  </div>
+  <div class="rodape-fim"><div class="envelope"><span>© {{ano}} {{nome_pessoa}}.</span><span>Site criado por <a href="{{autor_site_url}}" rel="noopener">{{autor_site}}</a>.</span></div></div>
+</footer>
+<script src="{{raiz}}js/site.js?v={{versao}}" defer></script>
+{{{script_palco}}}
+</body>
+</html>
