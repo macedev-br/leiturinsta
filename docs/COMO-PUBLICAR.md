@@ -1,0 +1,72 @@
+# Como publicar e atualizar
+
+## Primeira vez: colocar no ar (GitHub Pages)
+
+1. No GitHub, crie o repositório `leiturista` (vazio, sem README) em `macedev-br`.
+2. No PowerShell, na pasta do projeto:
+
+```powershell
+git remote add origin https://github.com/macedev-br/leiturista.git
+git push -u origin main
+```
+
+3. No repositório: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+4. O workflow `.github/workflows/pages.yml` gera e publica. O endereço fica `https://macedev-br.github.io/leiturista/`.
+
+Os links do site são relativos, então funciona em qualquer endereço. Para a página 404 funcionar nesse endereço, deixe `"base_404": "/leiturista/"` em `site.config.json`.
+
+## Domínio próprio
+
+1. Registre o domínio (ex.: leiturinsta.com.br ou leiturista.com.br) no Registro.br.
+2. Em `site.config.json`: `"dominio": "leiturinsta.com.br"` e `"url": "https://leiturinsta.com.br"`, e `"base_404": "/"`.
+3. No DNS: registro `A` para 185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153 (e `CNAME` de `www` para `macedev-br.github.io`).
+4. Em Settings > Pages, preencha o domínio e marque "Enforce HTTPS".
+
+Com `url` preenchido, o build também gera `sitemap.xml`, link canônico e imagem de pré-visualização.
+
+## Posts do Instagram na página inicial
+
+O Instagram não oferece mais um feed aberto sem conta de desenvolvedor, então o site mostra os posts que você cadastra (os destaques aparecem sempre).
+
+1. Salve a imagem do post em `assets/img/instagram/` (quadrada, até 800 px, em .jpg).
+2. Em `src/content/instagram.json`, acrescente:
+
+```json
+{ "url": "https://www.instagram.com/p/CÓDIGO/", "imagem": "post-01.jpg", "alt": "Estudantes lendo crônicas na biblioteca" }
+```
+
+3. Só use fotos autorizadas por escrito pelos responsáveis quando houver menores.
+
+## Textos do blog
+
+Crie `src/content/posts/nome-do-texto.md`:
+
+```markdown
+---
+titulo: Título do texto
+data: 2026-12-01
+etiqueta: Crônica
+resumo: Uma frase que aparece nas buscas.
+---
+Texto em Markdown. Parágrafos separados por linha em branco.
+
+Para poesia, termine a linha com dois espaços para quebrar a linha.
+```
+
+Se ela escreve no Word: `pandoc texto.docx -t markdown -o texto.md` e depois ajustar o cabeçalho. Rode `node build.mjs` e confira.
+
+## Foto da Juliana
+
+Coloque `assets/img/juliana.jpg` (retrato, proporção 4 por 5). A página Sobre passa a mostrá-la sozinha.
+
+## WhatsApp
+
+O número em `site.config.json` precisa ter 13 dígitos (55 + DDD + 9 + 8 dígitos). O número informado, `+55 84 99830813`, tem um dígito a menos; por isso o botão fica **escondido** (o build avisa). Corrija e combine com ela se o número pode ser público.
+
+## Rotina de commits
+
+```powershell
+git add -A
+git commit -m "feat: descreva a mudança"
+git push
+```
