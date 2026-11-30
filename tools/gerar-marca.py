@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gera os SVGs da logo do Leiturinsta, redesenhados à mão a partir do original
 (150x150 px, raster): rolo de filme, lápis e livro aberto, em traço branco,
-sobre um castelo ao anoitecer.
+sem fundo definido (o castelo da imagem antiga era de uma campanha da Potter Week).
 
 Saídas em assets/brand/:
-  marca.svg              logo completa, com o castelo ao fundo (quadrada)
+  marca.svg              logo em traço, sem fundo (quadrada), em currentColor
   marca-linha.svg        só o traço, em currentColor (para cabeçalho, rodapé, impressão)
   marca-escura.svg       traço branco sobre azul-petróleo (ícone de app, avatar)
   marca-horizontal.svg   traço + nome em curvas (currentColor)
@@ -60,38 +60,12 @@ def linha(cor="currentColor", mid="lt", livro=True):
              '<path d="M537 648C620 628 730 648 789 684"/></g>')
     return "".join(s)
 
-def castelo():
-    d = []
-    d.append('<defs>'
-             '<linearGradient id="ceu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#244A5E"/><stop offset=".4" stop-color="#0E2535"/><stop offset="1" stop-color="#050D14"/></linearGradient>'
-             '<linearGradient id="torre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A6272"/><stop offset="1" stop-color="#1C2F3C"/></linearGradient>'
-             '<filter id="nuvem" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>'
-             '</defs>')
-    d.append('<rect width="900" height="900" fill="url(#ceu)"/>')
-    d.append('<g filter="url(#nuvem)" fill="#8FB0BF" opacity=".5"><ellipse cx="90" cy="330" rx="120" ry="38"/><ellipse cx="250" cy="70" rx="200" ry="30" opacity=".6"/><ellipse cx="700" cy="40" rx="190" ry="26" opacity=".5"/></g>')
-    # torre clara à direita
-    d.append('<path fill="url(#torre)" d="M668 560V380L690 330L700 300L712 330L734 390V560Z"/>')
-    d.append('<path fill="#13242F" d="M640 560V470L662 430L684 470V560Z"/>')
-    # massa do castelo
-    d.append('<g fill="#0A161E">'
-             '<path d="M20 600V470L40 440L62 340L72 330L82 340L100 440L118 470V560L150 540V440L168 410L190 440V510L224 500V430L240 395L256 430V520L300 540V600Z"/>'
-             '<path d="M520 560V470L540 440L560 470V540L600 520V460L620 420L640 460V560Z"/>'
-             '<path d="M770 600V520L790 500V470L805 440L815 480L820 520L840 500L850 480L865 520L880 540V600Z"/>'
-             '<path d="M250 560H530V620H250Z"/>'
-             '<path d="M120 480L130 430L140 480Z"/></g>')
-    # rocha
-    d.append('<path fill="#05090D" d="M0 640C140 618 240 650 340 632C450 614 540 648 650 634C750 620 830 640 900 626V900H0Z"/>')
-    d.append('<path fill="#0A161E" opacity=".85" d="M0 760C140 720 260 760 420 740C560 722 700 760 900 730V900H0Z"/>')
-    # janelas acesas
-    d.append('<g fill="#C79B58" opacity=".75"><rect x="824" y="548" width="6" height="12"/><rect x="170" y="470" width="5" height="10"/><rect x="590" y="500" width="5" height="10"/></g>')
-    return "".join(d)
-
 def svg(vb, body, extra=""):
     w, h = vb.split()[2:]
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" fill="none"{extra}>{body}</svg>\n'
 
-# marca completa com castelo
-open(OUT + "marca.svg", "w").write(svg("0 0 900 900", "<title>Leiturinsta</title>" + castelo() + linha(BRANCO, "lt"), ' role="img" width="900" height="900"'))
+# marca em traço, sem fundo
+open(OUT + "marca.svg", "w").write(svg("0 0 900 900", '<title>Leiturinsta</title><g transform="translate(-5 -10)">' + linha("currentColor", "lt") + "</g>", ' role="img" color="#0D2230"'))
 # só o traço, em currentColor; recorte justo em volta do desenho
 VB = "70 120 740 670"
 open(OUT + "marca-linha.svg", "w").write(svg(VB, "<title>Leiturinsta</title>" + linha("currentColor", "lt"), ' role="img" color="#0D2230"'))
