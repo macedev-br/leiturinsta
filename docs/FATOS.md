@@ -27,7 +27,7 @@
 ## Pendências
 
 - Nome: o perfil exibe "Cenas em Movimento" (singular); o site usa **Movimentos** (plural), como o Lucas pediu. Confirmar o nome oficial.
-- Nome do site e domínio: Leiturinsta (como no Instagram) ou Leiturista.
+- Domínio: registrar leiturinsta.com.br (o nome do projeto é Leiturinsta).
 - Título do relato de 2026, escola, turma e medalha.
 - Título e ano da dissertação (o link da bio do Instagram aponta para um item do repositório da UFRN que não consegui abrir).
 - Autorização de imagem (menores) antes de qualquer foto no site.

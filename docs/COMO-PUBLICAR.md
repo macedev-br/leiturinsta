@@ -2,22 +2,22 @@
 
 ## Primeira vez: colocar no ar (GitHub Pages)
 
-1. No GitHub, crie o repositório `leiturista` (vazio, sem README) em `macedev-br`.
+1. No GitHub, crie o repositório `leiturinsta` (vazio, sem README) em `macedev-br`.
 2. No PowerShell, na pasta do projeto:
 
 ```powershell
-git remote add origin https://github.com/macedev-br/leiturista.git
+git remote add origin https://github.com/macedev-br/leiturinsta.git
 git push -u origin main
 ```
 
 3. No repositório: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
-4. O workflow `.github/workflows/pages.yml` gera e publica. O endereço fica `https://macedev-br.github.io/leiturista/`.
+4. O workflow `.github/workflows/pages.yml` gera e publica. O endereço fica `https://macedev-br.github.io/leiturinsta/`.
 
-Os links do site são relativos, então funciona em qualquer endereço. Para a página 404 funcionar nesse endereço, deixe `"base_404": "/leiturista/"` em `site.config.json`.
+Os links do site são relativos, então funciona em qualquer endereço. Para a página 404 funcionar nesse endereço, deixe `"base_404": "/leiturinsta/"` em `site.config.json`.
 
 ## Domínio próprio
 
-1. Registre o domínio (ex.: leiturinsta.com.br ou leiturista.com.br) no Registro.br.
+1. Registre o domínio (leiturinsta.com.br) no Registro.br.
 2. Em `site.config.json`: `"dominio": "leiturinsta.com.br"` e `"url": "https://leiturinsta.com.br"`, e `"base_404": "/"`.
 3. No DNS: registro `A` para 185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153 (e `CNAME` de `www` para `macedev-br.github.io`).
 4. Em Settings > Pages, preencha o domínio e marque "Enforce HTTPS".

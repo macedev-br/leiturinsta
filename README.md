@@ -7,7 +7,7 @@ Site estático, sem dependências: um gerador em Node (`build.mjs`) lê `src/` e
 ## Ver no computador (Windows, PowerShell)
 
 ```powershell
-cd C:\Users\Lumos\Documents\GitHub\leiturista
+cd C:\Users\Lumos\Documents\GitHub\leiturinsta
 node build.mjs
 node verificar.mjs
 node servir.mjs
