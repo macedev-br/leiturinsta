@@ -133,20 +133,20 @@
   }
 
   /* fita de filme: sai de trás do rolo, faz uma curva e entra no livro. u = quadros ao longo do comprimento */
-  var FQ = 120, FL = 0;
+  var FQ = 120, FL = 0, FRM = 0.2, ROLO_Y = 0.62;
   function bez(t) {
-    var P = [[0.12, 0.5, -0.12], [1.55, 0.2, -0.02], [1.45, -0.7, 0.1], [0.3, -0.9, 0.22]], k = 1 - t, r = [0, 0, 0];
+    var P = [[0.06, ROLO_Y, -0.45], [1.3, 0.5, -0.3], [1.2, -0.5, 0.05], [0.26, -0.78, 0.2]], k = 1 - t, r = [0, 0, 0];
     for (var i = 0; i < 3; i++) r[i] = k * k * k * P[0][i] + 3 * k * k * t * P[1][i] + 3 * k * t * t * P[2][i] + t * t * t * P[3][i];
     return r;
   }
   function tira() {
-    var m = new Malha(), w = 0.15, i, p, q, acc = [0], n = [0, 0, 1], pts = [], k;
+    var m = new Malha(), w = 0.115, i, p, q, acc = [0], n = [0, 0, 1], pts = [], k;
     for (i = 1; i <= FQ; i++) { p = bez((i - 1) / FQ); q = bez(i / FQ); acc.push(acc[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1])); }
     FL = acc[FQ];
     for (i = 0; i <= FQ; i++) {
       p = bez(Math.max(0, (i - 0.5) / FQ)); q = bez(Math.min(1, (i + 0.5) / FQ));
       var dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, c = bez(i / FQ);
-      pts.push({ a: [c[0] - dy / l * w, c[1] + dx / l * w, c[2]], b: [c[0] + dy / l * w, c[1] - dx / l * w, c[2]], u: (FL - acc[i]) / 0.26 });
+      pts.push({ a: [c[0] - dy / l * w, c[1] + dx / l * w, c[2]], b: [c[0] + dy / l * w, c[1] - dx / l * w, c[2]], u: (FL - acc[i]) / FRM });
     }
     for (i = 0; i < FQ; i++) {
       var P0 = pts[i], P1 = pts[i + 1];
@@ -277,7 +277,7 @@
   var trilha = [], alvoS = 0, s = 0, rolagemY = 0, ultimaRolagem = 0, ptX = 0, ptY = 0, ptAlvoX = 0, ptAlvoY = 0;
   function medir() {
     trilha = [];
-    var els = document.querySelectorAll("[data-cena]"), sy = window.scrollY;
+    var els = document.querySelectorAll("[data-cena]:not(canvas)"), sy = window.scrollY;
     for (var i = 0; i < els.length; i++) {
       var r = els[i].getBoundingClientRect();
       trilha.push({ y: sy + r.top + r.height / 2, v: parseFloat(els[i].getAttribute("data-cena")) });
@@ -334,7 +334,7 @@
   function criarAnel() {
     var NS = "http://www.w3.org/2000/svg", el = document.createElementNS(NS, "svg");
     el.setAttribute("class", "palco-anel"); el.setAttribute("aria-hidden", "true"); el.setAttribute("viewBox", "-100 -100 200 200");
-    el.innerHTML = '<defs><path id="anel-c" d="M0 -86A86 86 0 1 1 -0.01 -86"/></defs><text><textPath href="#anel-c" startOffset="0" textLength="540" lengthAdjust="spacing">Cenas em Movimento  —  Cenas em Movimento  —  Cenas em Movimento  —  </textPath></text>';
+    el.innerHTML = '<defs><path id="anel-c" d="M0 -86A86 86 0 1 1 -0.01 -86"/></defs><text><textPath href="#anel-c" startOffset="0" textLength="540" lengthAdjust="spacing">Cenas em Movimento\u00A0\u00A0—\u00A0\u00A0Cenas em Movimento\u00A0\u00A0—\u00A0\u00A0Cenas em Movimento\u00A0\u00A0—\u00A0\u00A0</textPath></text>';
     document.body.appendChild(el); anel = el;
   }
   function posAnel(cx, cy, raio, op, rot) {
@@ -361,32 +361,36 @@
     var flutua = estatico ? 0 : Math.sin(t * 0.8) * 0.04;
     var lay = suave(lim(sv / 0.55, 0, 1));                 /* hero -> rolo e livro lado a lado */
     var sobe = suave(lim((sv - 0.95) / 0.55, 0, 1));        /* livro assume o centro */
-    var wR = 1 - suave(lim((sv - 0.85) / 0.3, 0, 1));
-    var wB = suave(lim((sv - 0.22) / 0.4, 0, 1)) * (1 - suave(lim((sv - 1.55) / 0.35, 0, 1)));
+    /* rolo e fita saem juntos, subindo, para o livro ficar sozinho */
+    var E = suave(lim((sv - 0.86) / 0.32, 0, 1));
+    var subida = E * (hh - (yo + ROLO_Y * u) + u * 1.1);
+    var wB = suave(lim((sv - 0.38) / 0.26, 0, 1)) * (1 - suave(lim((sv - 1.55) / 0.35, 0, 1)));
     var wP = suave(lim((sv - 1.6) / 0.4, 0, 1));
     var m;
     X.c3 = cores.papel; X.tempo = (estatico ? 0 : t * 0.35) + rolagemY * 0.0035;
 
     /* rolo de filme, com a fita saindo dele */
-    if (wR > 0.01) {
-      var ry0 = mix(0, 0.76, lay) * u, esc = mix(1.0, 0.5, lay) * u;
+    var ry0 = mix(0, ROLO_Y, lay) * u;
+    if (E < 0.995) {
+      var esc = mix(1.0, 0.5, lay) * u;
       var giro = (estatico ? 0 : t * 0.16) + rolagemY * 0.0021;
-      m = M.cad(M.t(xo, yo + ry0 + flutua, 0), M.rx(-0.22 + py * 0.12), M.ry(0.5 + px * 0.22 + (1 - wR) * -1.5), M.rz(giro), M.s(esc * wR));
+      m = M.cad(M.t(xo, yo + ry0 + flutua + subida, 0), M.rx(-0.22 + py * 0.12), M.ry(0.5 + px * 0.22 - E * 1.2), M.rz(giro), M.s(esc));
       X.rev = 1; X.tail = -1;
       malha("reelFaces", m, cores.corpo, cores.amarelo, 1);
       malha("reelBorda", m, cores.corpo, cores.amarelo, 0);
       malha("reelAmarelo", m, cores.amarelo, cores.amarelo, 0);
       /* anel de texto ao redor do rolo */
-      var cx = window.innerWidth * (0.5 + xo / (2 * hw)), cy = window.innerHeight * (0.5 - (yo + ry0 + flutua) / (2 * hh));
-      var rpx = esc * wR / hh * window.innerHeight * 0.5 * 1.26;
-      posAnel(cx, cy, rpx, wR * suave(lim((sv - 0.08) / 0.3, 0, 1)) * (1 - suave(lim((sv - 0.8) / 0.35, 0, 1))) * 0.9, giro * 22);
+      var cx = window.innerWidth * (0.5 + xo / (2 * hw)), cy = window.innerHeight * (0.5 - (yo + ry0 + flutua + subida) / (2 * hh));
+      var rpx = esc / hh * window.innerHeight * 0.5 * 1.26;
+      posAnel(cx, cy, rpx, suave(lim((sv - 0.08) / 0.3, 0, 1)) * (1 - suave(lim((sv - 0.8) / 0.25, 0, 1))) * 0.9, giro * 22);
     } else if (anel) { anel.style.opacity = 0; }
 
     /* fita de filme: da gravação para a página */
-    var cabeca = lim((sv - 0.18) / 0.5, 0, 1), cauda = lim((sv - 0.95) / 0.45, 0, 1);
-    if (cabeca > 0.01 && cauda < 0.99) {
-      var gF = M.cad(M.t(xo, yo, 0), M.rx(py * 0.05), M.ry(px * 0.1), M.s(u * 0.76));
-      X.rev = cabeca * FL / 0.26; X.tail = cauda * FL / 0.26;
+    var cabeca = lim((sv - 0.48) / 0.27, 0, 1), cauda = lim((sv - 0.84) / 0.28, 0, 1);
+    if (cabeca > 0.01 && cauda < 0.99 && E < 0.995) {
+      /* a fita nasce no livro, cresce até o centro do rolo e depois recolhe para dentro dele */
+      var gF = M.cad(M.t(xo, yo + ry0 + flutua + subida, 0), M.rx(py * 0.05), M.ry(px * 0.1), M.t(0, -ROLO_Y * u, 0), M.s(u));
+      X.rev = cabeca * FL / FRM; X.tail = cauda * FL / FRM;
       malha("tira", gF, cores.corpo, cores.amarelo, 3);
     }
 
@@ -404,7 +408,7 @@
       var base = M.cad(M.t(xo, yo + by - 0.05 + flutua, 0), M.rx(0.95 + py * 0.1), M.ry(-0.38 + px * 0.2 + (1 - wB) * 1.6 + (estatico ? 0 : Math.sin(t * 0.35) * 0.07)), M.s(bs * wB));
       var dir = M.mul(base, M.rz(ang0)), esq = M.cad(base, M.s(-1, 1, 1), M.rz(ang0));
       var tinta = cores.grafite;
-      var rev = estatico ? 1 : lim((sv - 0.2) / 0.3, 0, 1);
+      var rev = estatico ? 1 : lim((sv - 0.4) / 0.3, 0, 1);
       malha("capa", base, cores.amarelo, cores.amarelo, 0);
       malha("capa", M.mul(base, M.s(-1, 1, 1)), cores.amarelo, cores.amarelo, 0);
       malha("bloco", dir, cores.pagina, cores.pagina, 0);
@@ -463,7 +467,7 @@
     s += (alvoS - s) * (1 - Math.pow(0.0006, dt));
     ptX += (ptAlvoX - ptX) * (1 - Math.pow(0.02, dt));
     ptY += (ptAlvoY - ptY) * (1 - Math.pow(0.02, dt));
-    canvas.setAttribute("data-cena", s.toFixed(2));
+    canvas.setAttribute("data-quadro", s.toFixed(2));
     quadro(s, (agora - t0) / 1000, false);
   }
   function partir() {
