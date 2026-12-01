@@ -2,31 +2,38 @@
 
 # Leiturinsta
 
-Site do projeto **Leiturinsta**, coordenado pela professora **Juliana Dantas** (Parelhas, RN). Nasceu do *Cenas em Movimento*.
+Site do projeto **Leiturinsta**, coordenado pela professora **Juliana Dantas** (Parelhas, RN). O projeto nasceu do *Cenas em Movimento*, uma experiência de vídeo-minuto com estudantes do 9º ano.
 
-Site estático, sem dependências: um gerador em Node (`build.mjs`) lê `src/` e escreve `dist/`. O 3D é WebGL puro (`src/js/palco.js`), sem bibliotecas.
+**Site:** https://macedev-br.github.io/leiturinsta/  
+**Instagram:** [@leiturinsta](https://www.instagram.com/leiturinsta/)
 
-## Ver no computador (Windows, PowerShell)
+## Sobre o código
 
-```powershell
-cd C:\Users\Lumos\Documents\GitHub\leiturinsta
-node build.mjs
-node verificar.mjs
-node servir.mjs
+Site estático, sem dependências: um gerador em Node (`build.mjs`) lê `src/` e escreve `dist/`. O 3D da página inicial é WebGL puro (`src/js/palco.js`), sem bibliotecas. Não usa cookies, rastreadores nem fontes externas, e respeita o modo escuro e o pedido de menos movimento do sistema.
+
+```bash
+node build.mjs      # gera dist/
+node verificar.mjs  # confere acessibilidade, links e contraste
+node servir.mjs     # abre em http://localhost:8080
 ```
 
-Abra http://localhost:8080. Precisa só do Node 18 ou mais novo.
+Precisa só do Node 18 ou mais novo. Cada envio para a branch `main` publica o site pelo GitHub Actions (`.github/workflows/pages.yml`).
 
-## Onde mexer
+## Estrutura
 
 | O quê | Onde |
 |---|---|
 | Textos das páginas | `src/pages/*.html` |
 | Prêmios, destaques, publicações | `src/content/*.json` |
-| Posts do Instagram na página inicial | `src/content/instagram.json` + imagens em `assets/img/instagram/` |
+| Posts do Instagram na página inicial | `src/content/instagram.json` e `assets/img/instagram/` |
 | Textos do blog (Markdown) | `src/content/posts/*.md` |
-| Nome, links, WhatsApp, domínio | `site.config.json` |
+| Nome, links, domínio | `site.config.json` |
 | Cores e fontes | `src/css/tokens.css` |
 | Logo | `assets/brand/` (gerada por `tools/gerar-marca.py`) |
 
-Guia completo: `docs/COMO-PUBLICAR.md`. Fatos e pendências: `docs/FATOS.md`. Identidade visual: `docs/IDENTIDADE.md`.
+Mais detalhes em [`docs/COMO-PUBLICAR.md`](docs/COMO-PUBLICAR.md), [`docs/IDENTIDADE.md`](docs/IDENTIDADE.md) e [`docs/DECISOES.md`](docs/DECISOES.md).
+
+## Créditos
+
+Textos, imagens e marca: © Juliana Dantas. Desenvolvimento do site: [Macedev](https://github.com/macedev-br).
+As fontes Bricolage Grotesque e Bitter seguem a licença OFL (cópias em `assets/fonts/licencas/`).

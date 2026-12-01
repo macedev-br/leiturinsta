@@ -73,6 +73,8 @@ strong{font-weight:700}
 .rodape p,.rodape li{font-size:var(--t-p);line-height:1.6}
 .rodape li+li{margin-top:.5rem}
 .rodape .marca{margin-bottom:1rem}
+/* folga embaixo: o botão fixo de pausar fica nesse espaço e não cobre o crédito */
+.com-3d .rodape-fim{padding-bottom:4.75rem}
 .rodape-fim{border-top:1px solid var(--linha);padding-block:1.25rem;font-size:.875rem;color:var(--tinta-2)}
 .rodape-fim .envelope{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
 @media (max-width:48rem){.rodape-in{grid-template-columns:1fr}}

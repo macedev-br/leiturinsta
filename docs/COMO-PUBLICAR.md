@@ -76,7 +76,7 @@ Coloque `assets/img/juliana.jpg` (retrato, proporção 4 por 5). A página Sobre
 
 ## WhatsApp
 
-O número em `site.config.json` precisa ter 13 dígitos (55 + DDD + 9 + 8 dígitos). O número informado, `+55 84 99830813`, tem um dígito a menos; por isso o botão fica **escondido** (o build avisa). Corrija e combine com ela se o número pode ser público.
+O número em `site.config.json` (campo `whatsapp`) precisa ter 13 dígitos: 55 + DDD + 9 + 8 dígitos, por exemplo `5584999999999`. Com o campo vazio ou inválido, o botão fica **escondido** (o build avisa). Só preencha com o consentimento da pessoa: o número vira um link público no site.
 
 ## Rotina de commits
 
