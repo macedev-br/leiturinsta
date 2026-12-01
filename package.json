@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Site do projeto Leiturinsta, de Juliana Nóbrega",
+  "description": "Site do projeto Leiturinsta, de Juliana Dantas",
   "scripts": {
     "build": "node build.mjs",
     "verificar": "node verificar.mjs",

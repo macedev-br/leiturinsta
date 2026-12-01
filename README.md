@@ -2,7 +2,7 @@
 
 # Leiturinsta
 
-Site do projeto **Leiturinsta**, coordenado pela professora **Juliana Nóbrega** (Parelhas, RN). Nasceu do *Cenas em Movimentos*.
+Site do projeto **Leiturinsta**, coordenado pela professora **Juliana Dantas** (Parelhas, RN). Nasceu do *Cenas em Movimento*.
 
 Site estático, sem dependências: um gerador em Node (`build.mjs`) lê `src/` e escreve `dist/`. O 3D é WebGL puro (`src/js/palco.js`), sem bibliotecas.
 

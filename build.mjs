@@ -190,7 +190,7 @@ async function pagina({ saida, profund, meta, corpo, extra = {} }) {
     lista_posts_blog: postsMd.length ? `<div class="secao"><h2>Textos do blog</h2><ul class="blog">${postsMd.map((p) => `<li><a href="${raiz}textos/${esc(p.slug)}/">${esc(p.titulo)}</a> <span class="meta">${esc(dataBR(p.data))}</span></li>`).join("")}</ul></div>` : "",
     botao_whatsapp: zapOk ? `      <a class="botao botao--linha" href="${zapUrl}" rel="noopener">${iconeZap}WhatsApp</a>` : "",
     rodape_whatsapp: zapOk ? `<li><a href="${zapUrl}" rel="noopener">WhatsApp</a></li>` : "",
-    retrato: existsSync(P("assets", "img", "juliana.jpg")) ? `    <figure class="moldura"><img src="${raiz}assets/img/juliana.jpg" alt="Juliana Nóbrega" width="800" height="1000" loading="lazy"></figure>` : "",
+    retrato: existsSync(P("assets", "img", "juliana.jpg")) ? `    <figure class="moldura"><img src="${raiz}assets/img/juliana.jpg" alt="Juliana Dantas" width="800" height="1000" loading="lazy"></figure>` : "",
     marca_inline: marcaInline("lt-t"), marca_inline_rodape: marcaInline("lt-r"),
     ...extra
   };
