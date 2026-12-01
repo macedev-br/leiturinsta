@@ -43,5 +43,5 @@ Hospedadas no próprio site (licença OFL, arquivos em `assets/fonts/licencas/`)
 ## Motivos
 
 - **Película**: faixa perfurada (rodapé) e quadros com furinhos (reconhecimentos). Os quadros são os anos 2021 e 2026, uma sequência de verdade.
-- **Palco 3D**: rolo de filme gira, a fita desce e as falas viram texto no livro; depois um lápis escreve. Ao redor do rolo gira o texto "Cenas em Movimentos".
+- **Palco 3D**: o texto do livro vira fita de filme e chega ao rolo (leitura que vira roteiro, roteiro que vira cena); depois um lápis escreve. Ao redor do rolo gira o texto "Cenas em Movimento".
 - **Movimento**: só o 3D acompanha a rolagem, mais uma entrada única no título. Há botão para pausar e respeito a "reduzir movimento".

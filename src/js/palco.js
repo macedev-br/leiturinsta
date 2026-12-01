@@ -146,7 +146,7 @@
     for (i = 0; i <= FQ; i++) {
       p = bez(Math.max(0, (i - 0.5) / FQ)); q = bez(Math.min(1, (i + 0.5) / FQ));
       var dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, c = bez(i / FQ);
-      pts.push({ a: [c[0] - dy / l * w, c[1] + dx / l * w, c[2]], b: [c[0] + dy / l * w, c[1] - dx / l * w, c[2]], u: acc[i] / 0.26 });
+      pts.push({ a: [c[0] - dy / l * w, c[1] + dx / l * w, c[2]], b: [c[0] + dy / l * w, c[1] - dx / l * w, c[2]], u: (FL - acc[i]) / 0.26 });
     }
     for (i = 0; i < FQ; i++) {
       var P0 = pts[i], P1 = pts[i + 1];
@@ -334,7 +334,7 @@
   function criarAnel() {
     var NS = "http://www.w3.org/2000/svg", el = document.createElementNS(NS, "svg");
     el.setAttribute("class", "palco-anel"); el.setAttribute("aria-hidden", "true"); el.setAttribute("viewBox", "-100 -100 200 200");
-    el.innerHTML = '<defs><path id="anel-c" d="M0 -86A86 86 0 1 1 -0.01 -86"/></defs><text><textPath href="#anel-c" startOffset="0" textLength="540" lengthAdjust="spacing">Cenas em Movimentos  —  Cenas em Movimentos  —  Cenas em Movimentos  —  </textPath></text>';
+    el.innerHTML = '<defs><path id="anel-c" d="M0 -86A86 86 0 1 1 -0.01 -86"/></defs><text><textPath href="#anel-c" startOffset="0" textLength="540" lengthAdjust="spacing">Cenas em Movimento  —  Cenas em Movimento  —  Cenas em Movimento  —  </textPath></text>';
     document.body.appendChild(el); anel = el;
   }
   function posAnel(cx, cy, raio, op, rot) {
@@ -404,7 +404,7 @@
       var base = M.cad(M.t(xo, yo + by - 0.05 + flutua, 0), M.rx(0.95 + py * 0.1), M.ry(-0.38 + px * 0.2 + (1 - wB) * 1.6 + (estatico ? 0 : Math.sin(t * 0.35) * 0.07)), M.s(bs * wB));
       var dir = M.mul(base, M.rz(ang0)), esq = M.cad(base, M.s(-1, 1, 1), M.rz(ang0));
       var tinta = cores.grafite;
-      var rev = estatico ? 1 : lim((sv - 0.4) / 0.55, 0, 1);
+      var rev = estatico ? 1 : lim((sv - 0.2) / 0.3, 0, 1);
       malha("capa", base, cores.amarelo, cores.amarelo, 0);
       malha("capa", M.mul(base, M.s(-1, 1, 1)), cores.amarelo, cores.amarelo, 0);
       malha("bloco", dir, cores.pagina, cores.pagina, 0);
