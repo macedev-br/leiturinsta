@@ -159,3 +159,41 @@ main{position:relative;z-index:1}
 .foto-moldura::before{top:.45rem}
 .foto-moldura::after{bottom:.45rem}
 .foto figcaption{margin-top:.6rem;font-size:var(--t-p);color:var(--tinta-2);line-height:1.45}
+
+/* Carta de homenagem: a leitura vira texto por uma varredura, como a luz de um leitor de película */
+.carta-ctl{display:none}
+.js .carta-ctl{display:inline-flex;gap:.25rem;margin-top:2rem;padding:.25rem;border:2px solid var(--tinta);border-radius:999px;background:var(--papel)}
+.carta-bt{font-family:var(--f-display);font-weight:700;font-size:1rem;line-height:1;padding:.8em 1.3em;border:0;border-radius:999px;background:transparent;color:var(--tinta);cursor:pointer;transition:background .15s var(--ease)}
+.carta-bt:hover{background:color-mix(in srgb,var(--tinta) 10%,transparent)}
+.carta-bt[aria-pressed="true"]{background:var(--amarelo);color:#0D2230}
+.carta-folha{--c-papel:#F7F7E8;--c-tinta:#155395;--c-texto:#0D2230;--v:0;--p:calc(var(--v) * 130%);position:relative;margin-top:1.25rem;background:var(--c-papel);color:var(--c-texto);border:2px solid var(--tinta);border-radius:.35rem;overflow:hidden}
+.carta-manus{display:none}
+.js .carta-manus{display:block}
+.carta-manus .carta-dentro{display:grid;grid-template-columns:1fr 1fr}
+.carta-manus img{width:100%;height:auto}
+.carta-brilho{display:none}
+.carta-texto .carta-dentro{padding:clamp(1.25rem,4vw,3.25rem);font-size:1.0625rem;line-height:1.7}
+.carta-texto p{max-width:none}
+.carta-texto p+p{margin-top:.9em}
+.carta-nota{margin-top:1rem;font-size:.875rem;color:var(--tinta-2);max-width:none}
+.carta-barra{display:none}
+
+/* com JavaScript, as camadas se sobrepõem e uma única variável (--v, de 0 a 1) decide quanto já virou texto */
+.js .carta-folha{display:grid;height:var(--h,auto)}
+.js .carta-camada{grid-area:1/1;min-width:0}
+.js .carta-manus{clip-path:inset(var(--p) 0 0 0)}
+.js .carta-texto{clip-path:inset(0 0 calc(100% - var(--p)) 0)}
+.js .carta-brilho{display:block;pointer-events:none;opacity:0}
+.js .carta-brilho .carta-dentro{display:grid;grid-template-columns:1fr 1fr}
+.carta-brilho i{display:block;aspect-ratio:1075/1390;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.carta-brilho--v i{background:var(--vermelho)}
+.carta-brilho--a i{background:#E9A400}
+.js .carta-brilho--v{clip-path:inset(var(--p) 0 calc(100% - var(--p) - 6%) 0)}
+.js .carta-brilho--a{clip-path:inset(calc(var(--p) + 6%) 0 calc(100% - var(--p) - 17%) 0)}
+.js .carta-barra{display:block;position:absolute;left:0;right:0;top:var(--p);height:3px;margin-top:-1.5px;background:linear-gradient(90deg,var(--amarelo),var(--vermelho),var(--amarelo));box-shadow:0 0 22px 5px rgba(242,179,0,.6);opacity:0;pointer-events:none}
+.carta-folha[data-anim] .carta-brilho,.carta-folha[data-anim] .carta-barra{opacity:1}
+/* o texto esquenta quando a varredura passa e esfria até a cor da tinta */
+.carta-folha[data-anim] .carta-texto{color:transparent;background:linear-gradient(to bottom,var(--c-texto) 0,var(--c-texto) calc(var(--p) - 24%),#B98200 calc(var(--p) - 11%),var(--vermelho) var(--p));-webkit-background-clip:text;background-clip:text}
+@media (forced-colors:active){.carta-folha[data-anim] .carta-texto{color:CanvasText;background:none}}
+@media (min-width:56rem){.carta-texto .carta-dentro{column-count:2;column-gap:clamp(2rem,6vw,5rem)}.carta-texto p{break-inside:avoid-column}}
+@media (max-width:55.99rem){.carta-manus .carta-dentro,.js .carta-brilho .carta-dentro{grid-template-columns:1fr}}

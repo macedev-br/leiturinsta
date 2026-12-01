@@ -52,6 +52,10 @@ Elas aparecem na seção do projeto, com rolagem para o lado. O `alt` descreve a
 - **Site:** WhatsApp, Instagram e redes mostram `assets/brand/og.png` (1200 x 630). Ela só funciona com o endereço completo definido em `url` no `site.config.json` (já está com o do GitHub Pages; troque ao registrar o domínio). Se a imagem não atualizar, force a leitura em https://developers.facebook.com/tools/debug/ (vale também para o WhatsApp).
 - **Repositório no GitHub:** a imagem é enviada à mão. Em Settings > General, role até **Social preview**, clique em **Edit > Upload an image** e escolha `assets/brand/social-repositorio.png`.
 
+## Carta de homenagem
+
+A seção `#carta` está em `src/pages/index.html`. O texto transcrito fica dentro dela (parágrafos `<p>`); as páginas manuscritas ficam em `assets/img/carta/` (`pagina-N.jpg` com o papel e `tinta-N.webp` com só a tinta, usada no brilho da varredura). Para trocar a carta, substitua os quatro arquivos (mesma proporção, 1075 x 1390) e reescreva os parágrafos.
+
 ## Textos do blog
 
 Crie `src/content/posts/nome-do-texto.md`:
