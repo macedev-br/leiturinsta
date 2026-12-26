@@ -1,0 +1,94 @@
+/* Atos da história. O fundo da seção fica atrás do canvas 3D e o texto fica na frente:
+   por isso .ato não tem z-index, e só o .envelope sobe. */
+#palco{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.ato{position:relative;overflow-x:clip;padding-block:clamp(6rem,14vh,9rem);background:var(--fundo);color:var(--texto-cor)}
+.ato>.envelope{position:relative;z-index:2}
+.ato--marinho{--fundo:var(--marinho);--texto-cor:#fff;--foco:var(--amarelo)}
+.ato--azul{--fundo:var(--azul);--texto-cor:#fff;--foco:var(--amarelo)}
+.ato--amarelo{--fundo:var(--amarelo);--texto-cor:var(--marinho);--foco:var(--marinho)}
+.ato--papel{--fundo:var(--papel);--texto-cor:var(--marinho);--foco:var(--azul)}
+.ato--marinho h1,.ato--marinho h2,.ato--azul h2{color:var(--amarelo)}
+.ato--papel h2{color:var(--azul)}
+/* papel rasgado entre as seções, como nos posts */
+.ato+.ato::before,.ato+.ato::after{content:"";position:absolute;left:0;right:0;top:-1.6rem;height:1.7rem;background:var(--fundo);-webkit-mask:var(--rasgo) 0 0/60rem 100% repeat-x;mask:var(--rasgo) 0 0/60rem 100% repeat-x}
+.ato+.ato::before{background:#fff;top:-2.05rem;-webkit-mask-position:9rem 0;mask-position:9rem 0}
+:root{--rasgo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 27' preserveAspectRatio='none'%3E%3Cpath d='M0 27V14L22 9 41 16 63 6 88 12 104 4 131 13 150 8 177 18 199 10 224 15 246 5 270 11 296 3 321 14 340 9 368 17 392 8 415 13 441 5 466 12 485 7 512 18 534 11 561 16 580 6 607 12 633 4 655 13 681 8 702 17 728 10 751 15 777 5 799 11 826 7 848 16 873 9 899 14 921 6 942 12 960 14V27Z'/%3E%3C/svg%3E")}
+
+.dupla{display:grid;gap:clamp(1.5rem,5vw,5rem);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.ato:has([data-ancora]){min-height:max(100svh,44rem);display:grid;align-items:center}
+.dupla--cidade{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.fala h2+p,.fala h1+p,.topo-ato h2+p{margin-top:1.5rem}
+.fala .voz--grande{margin-top:1.75rem}
+.ancora{position:relative;height:min(66vh,38rem);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.ancora.pegou{cursor:grabbing}
+html:not(.com-3d) .ancora{cursor:default}
+html:not(.com-3d) .ancora:not(.ancora--abre){display:none}
+.reserva{height:100%;display:grid;place-items:center}
+.reserva svg{width:min(80%,26rem);height:auto}
+.com-3d .reserva{visibility:hidden}
+.dica{position:absolute;left:0;right:0;bottom:0;margin:0 auto;text-align:center;font-size:.9375rem;font-weight:600;pointer-events:none}
+.dica.cheia{display:grid;justify-items:center;bottom:-1rem;color:var(--amarelo);font-size:1.125rem}
+.dica .voz{color:#fff;max-width:26ch}
+@media (min-width:52.01rem){.dica.cheia .voz{display:none}.dica.cheia{bottom:0}}
+html:not(.com-3d) .dica{display:none}
+
+.topo-ato{display:grid;gap:0 clamp(1.5rem,5vw,5rem);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+.topo-ato h2+p{margin-top:0}
+.sala{gap:1.5rem clamp(1.5rem,5vw,5rem)}
+.sala .ancora{grid-column:2;grid-row:1/3}
+.ancora--anel{height:clamp(18rem,60vh,34rem)}
+.fichas{display:flex;flex-wrap:wrap;gap:.5rem}
+.fichas button{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--marinho);border-radius:.5rem;background:transparent;font-weight:600;font-size:.9375rem;line-height:1.2;cursor:pointer;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.fichas button:hover{background:#fff}
+.fichas button[aria-pressed="true"]{background:var(--marinho);color:#fff}
+.painel{margin-top:1.5rem;min-height:14rem}
+.video h3{font-size:1.625rem}
+.video h3+p{margin-top:.5rem}
+.video .ficha{margin-top:.5rem}
+.video .assistir{margin-top:1.25rem}
+.video-img{width:16rem;border-radius:.5rem;flex:none}
+.com-3d .video-img{display:none}
+html:not(.com-3d) .sala{gap:1.5rem clamp(1.5rem,5vw,5rem)}
+.sala .ancora{grid-column:2;grid-row:1/3}
+html:not(.com-3d) .video:not([hidden]){display:flex;gap:1.5rem;align-items:center}
+.depois{margin:1.5rem 0 0;max-width:36rem;padding-top:1.5rem;border-top:2px solid color-mix(in srgb,var(--marinho) 18%,transparent)}
+
+.ancora--cidade{height:min(70vh,41rem)}
+.paradas{margin-top:1.75rem;border-top:2px solid rgba(255,255,255,.35)}
+.paradas li{border-bottom:2px solid rgba(255,255,255,.35)}
+.paradas button{display:block;width:100%;min-height:3.25rem;padding:.75rem 0;text-align:left;background:none;border:0;font-weight:700;font-size:1.1875rem;cursor:pointer;transition:color .18s var(--ease)}
+.paradas button:hover,.paradas button[aria-expanded="true"]{color:var(--amarelo)}
+.paradas .voz{padding-bottom:1rem}
+
+.ouro{padding-bottom:0}
+.ouro+.ato::before,.ouro+.ato::after{z-index:3}
+.tres{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.85fr);gap:clamp(1rem,3vw,3rem);align-items:center}
+.ouro>.envelope{align-self:end}
+.ouro .fala{padding-bottom:clamp(4rem,10vh,7rem)}
+.ancora--medalha .dica{bottom:-1.5rem}
+.ancora--medalha{height:min(60vh,31rem)}
+.recorte{align-self:end;width:100%;height:auto;max-height:84vh;object-fit:contain;object-position:bottom}
+
+@media (max-width:52rem){
+  .ato:has([data-ancora]){min-height:0}
+  .dupla,.dupla--cidade,.tres,.sala,.topo-ato{grid-template-columns:minmax(0,1fr)}
+  .topo-ato h2+p{margin-top:1.25rem}
+  .dupla .ancora,.tres .ancora{order:-1}
+  .ancora{height:min(46svh,23rem)}
+  .ato{padding-block:5rem 5.5rem}
+  .abre{padding-top:4.75rem}
+  .dupla .ancora--abre{height:min(38svh,21rem)}
+  .dupla{gap:1rem}
+  .sala .ancora{grid-column:auto;grid-row:auto;order:0}
+  .ancora--anel{height:min(38svh,17rem)}
+  .fichas{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding:.25rem var(--gut) .75rem;scrollbar-width:none}
+  .fichas li{flex:none}
+  .painel{min-height:15rem;margin-top:1rem}
+  html:not(.com-3d) .video:not([hidden]){display:block}
+  .video-img{width:100%;margin-bottom:1rem}
+  .tres{gap:2.75rem}
+  .dupla--cidade{gap:2.5rem}
+  .ouro{padding-bottom:0}
+  .ouro .fala{padding-bottom:0}
+  .recorte{max-height:none;width:min(100%,21rem);margin:1rem auto 0}
+}
