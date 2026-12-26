@@ -4,8 +4,23 @@
 
 Site do projeto **Leiturinsta**, da professora **Juliana Dantas** com estudantes da escola pública de Parelhas, no Rio Grande do Norte.
 
-**Site:** https://macedev-br.github.io/leiturinsta/  
-**Instagram:** [@leiturinsta](https://www.instagram.com/leiturinsta/)
+<p align="center">
+  <a href="https://macedev-br.github.io/leiturinsta/"><b>Abrir o site</b></a> |
+  <a href="https://www.instagram.com/leiturinsta/"><b>@leiturinsta no Instagram</b></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imagens/videos.jpg" alt="Rolo de filme 3D com as cenas dos sete vídeos-minuto"></td>
+    <td width="50%"><img src="docs/imagens/cidade.jpg" alt="Maquete 3D de Parelhas saindo de um livro aberto"></td>
+  </tr>
+  <tr>
+    <td>Sete crônicas viraram sete vídeos de um minuto</td>
+    <td>A cidade que o 7º ano escreveu em 2026</td>
+  </tr>
+</table>
+
+O trabalho de Juliana com as turmas ganhou dois ouros nacionais na Olimpíada de Língua Portuguesa: Documentário, em 2021, e Crônica, em 2026.
 
 ## O que tem
 
