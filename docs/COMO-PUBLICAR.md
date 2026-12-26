@@ -24,28 +24,9 @@ Os links do site são relativos, então funciona em qualquer endereço. Para a p
 
 Com `url` preenchido, o build também gera `sitemap.xml`, link canônico e imagem de pré-visualização.
 
-## Posts do Instagram na página inicial
+## Trocar vídeos, livros ou lugares
 
-O Instagram não oferece mais um feed aberto sem conta de desenvolvedor, então o site mostra os posts que você cadastra (os destaques aparecem sempre).
-
-1. Salve a imagem do post em `assets/img/instagram/` (quadrada, até 800 px, em .jpg).
-2. Em `src/content/instagram.json`, acrescente:
-
-```json
-{ "url": "https://www.instagram.com/p/CÓDIGO/", "imagem": "post-01.jpg", "alt": "Estudantes lendo crônicas na biblioteca" }
-```
-
-3. Só use fotos autorizadas por escrito pelos responsáveis quando houver menores.
-
-## Fotos em cartela de filme
-
-Em `src/content/galeria.json`, acrescente fotos (salve em `assets/img/galeria/`, largura de 1200 px, .jpg):
-
-```json
-{ "fotos": [ { "imagem": "expo-barao.jpg", "alt": "Estudantes na Expo Barão", "legenda": "Expo Barão, 2026" } ] }
-```
-
-Elas aparecem na seção do projeto, com rolagem para o lado. O `alt` descreve a foto para quem usa leitor de tela.
+Tudo está em `src/pages/index.html`. Cada botão tem um painel com o mesmo número (`data-video` e `data-painel-video`, `data-livro` e `data-painel-livro`). O rolo 3D foi feito para sete vídeos.
 
 ## Imagem ao compartilhar
 
@@ -74,9 +55,9 @@ Para poesia, termine a linha com dois espaços para quebrar a linha.
 
 Se ela escreve no Word: `pandoc texto.docx -t markdown -o texto.md` e depois ajustar o cabeçalho. Rode `node build.mjs` e confira.
 
-## Foto da Juliana
+## Fotos da Juliana
 
-Coloque `assets/img/juliana.jpg` (retrato, proporção 4 por 5). A página Sobre passa a mostrá-la sozinha.
+Estão em `assets/img/fotos/`: `juliana-medalha.webp` (recorte sem fundo) e `juliana-pulpito.webp`. Para trocar, use o mesmo nome e ajuste `width` e `height` no HTML.
 
 ## WhatsApp
 
