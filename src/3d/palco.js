@@ -121,7 +121,8 @@ function iniciar() {
   const pagMapa = (dir) => tela(640, 860, (c, w, h) => {
     c.fillStyle = "#EFE3C8"; c.fillRect(0, 0, w, h);
     c.fillStyle = "#E2CFA4"; for (let i = 0; i < 90; i++) { c.beginPath(); c.arc((i * 137) % w, (i * 211) % h, 3 + (i % 5), 0, TAU); c.fill(); }
-    c.strokeStyle = "#fff"; c.lineWidth = 60; c.lineCap = c.lineJoin = "round"; const rota = () => { c.beginPath(); if (!dir) { c.moveTo(150, 700); c.lineTo(330, 640); c.lineTo(210, 420); c.lineTo(420, 330); c.lineTo(640, 470); } else { c.moveTo(0, 470); c.lineTo(180, 640); c.lineTo(330, 520); c.lineTo(300, 340); c.lineTo(520, 640); } c.stroke(); };
+    c.lineCap = c.lineJoin = "round"; if (!dir) { [["#8FA85C", 46], ["#5E9CC9", 16]].forEach(([k, l]) => { c.strokeStyle = k; c.lineWidth = l; c.beginPath(); c.moveTo(650, 150); c.bezierCurveTo(540, 215, 420, 150, 300, 190); c.bezierCurveTo(200, 215, 120, 170, -10, 205); c.stroke(); }); } /* rio Seridó, abaixo da parede */
+    c.strokeStyle = "#fff"; c.lineWidth = 60; const rota = () => { c.beginPath(); if (!dir) { c.moveTo(150, 700); c.lineTo(330, 640); c.lineTo(210, 420); c.lineTo(420, 330); c.lineTo(640, 470); } else { c.moveTo(0, 470); c.lineTo(180, 640); c.lineTo(330, 520); c.lineTo(300, 340); c.lineTo(520, 640); } c.stroke(); };
     rota(); c.strokeStyle = COR.telha; c.lineWidth = 9; c.setLineDash([4, 26]); rota(); c.setLineDash([]);
   });
 
@@ -134,36 +135,136 @@ function iniciar() {
   }
   function arvore(x, z, s) { const g = new Group(); g.add(malha(new CylinderGeometry(0.018, 0.024, 0.16, 8), mat.madeira, 0, 0.08, 0), malha(new SphereGeometry(0.1, 20, 14), mat.verde, 0, 0.23, 0), malha(new SphereGeometry(0.07, 20, 14), mat.verde, 0.07, 0.18, 0.02)); g.position.set(x, 0, z); g.scale.setScalar(s); return g; }
 
+  /* Referências conferidas em dezembro de 2026 em fotos, satélite e vista de rua. Da cidade, olhando para o leste:
+     morro rochoso à esquerda, parede do açude Boqueirão na garganta e, à direita, a serra comprida com os cata-ventos. */
+  const acaso = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  function relevo(x0, x1, prof, crista, rocha, semente) {
+    const nx = 52, nz = 24, pos = [], cor = [], c = new Color();
+    /* corte da serra, do fundo (0) até o pé (1): topo abaulado, paredão e encosta */
+    const corte = [[0, 0.5], [0.3, 0.9], [0.45, 1], [0.56, 0.93], [0.66, 0.5], [0.8, 0.24], [1, 0]];
+    const sec = (t) => { for (let i = 1; i < corte.length; i++) if (t <= corte[i][0]) { const [a, va] = corte[i - 1], [b, vb] = corte[i]; return lerp(va, vb, (t - a) / (b - a)); } return 0; };
+    const alt = (x) => { for (let i = 1; i < crista.length; i++) if (x <= crista[i][0]) { const [a, va] = crista[i - 1], [b, vb] = crista[i]; return lerp(va, vb, suave((x - a) / (b - a))); } return 0; };
+    const V = []; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+      const u = i / nx, t = j / nz, x = lerp(x0, x1, u), n = acaso(i * 3.1 + j * 17.3 + semente), a = alt(x), borda = j === nz || i === 0 || i === nx;
+      V.push([x + (borda ? 0 : (n - 0.5) * 0.012), borda && j === nz ? 0 : Math.max(0, a * sec(t) + (n - 0.5) * 0.034 * Math.min(1, a * 4)), (t - 0.5) * prof + (borda ? 0 : (acaso(i + semente) - 0.5) * 0.03 * a * 2)]);
+    }
+    const mato = ["#4F6B35", "#5F7A3C", "#728545", "#44602F", "#838A4C"], pedra = ["#B9785A", "#C98F6A", "#A5644C", "#D6A982", "#8E5846"];
+    const ab = new Vector3(), ac = new Vector3();
+    const tri = (p, q, r, i, j) => {
+      ab.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]); ac.set(r[0] - p[0], r[1] - p[1], r[2] - p[2]); ab.cross(ac).normalize();
+      const x = (p[0] + q[0] + r[0]) / 3, y = (p[1] + q[1] + r[1]) / 3, a = alt(x) || 1, n = acaso(i * 7.7 + j * 1.3 + semente * 2);
+      const nua = Math.abs(ab.y) < 0.62 && y > a * 0.3 && y < a * 1.0 && rocha(x) > acaso(i * 2.3 + semente) * 0.9 + (n - 0.5) * 0.3;
+      const p1 = nua ? pedra[Math.floor(acaso(Math.floor(i / 2) * 5.1 + semente) * 2.4 + n * 2.6) % 5] : mato[Math.floor(n * 5)]; c.set(p1);
+      [p, q, r].forEach((v) => { pos.push(...v); cor.push(c.r, c.g, c.b); });
+    };
+    const L = nx + 1; for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = V[j * L + i], b = V[j * L + i + 1], d = V[(j + 1) * L + i], e = V[(j + 1) * L + i + 1]; tri(a, d, b, i, j); tri(b, d, e, i, j + 0.5); }
+    for (let i = 0; i < nx; i++) { const a = V[i], b = V[i + 1]; tri(a, b, [a[0], 0, a[2]], i, -1); tri(b, [b[0], 0, b[2]], [a[0], 0, a[2]], i, -1); }
+    const g = new BufferGeometry(); g.setAttribute("position", new Float32BufferAttribute(pos, 3)); g.setAttribute("color", new Float32BufferAttribute(cor, 3)); g.computeVertexNormals();
+    const m = malha(g, new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true, side: DoubleSide })); m.userData.alt = alt; return m;
+  }
+  function cataVento(x, y, z, s, giro) {
+    const g = new Group(); g.add(malha(new CylinderGeometry(0.0028, 0.005, 0.17, 8), mat.branco, 0, 0.085, 0), malha(new BoxGeometry(0.01, 0.01, 0.02), mat.branco, 0, 0.17, 0.002));
+    for (let i = 0; i < 3; i++) { const p = new Group(); p.add(malha(new BoxGeometry(0.007, 0.085, 0.002), mat.branco, 0, 0.044, 0)); p.position.set(0, 0.17, 0.014); p.rotation.z = giro + i * TAU / 3; g.add(p); }
+    g.position.set(x, y, z); g.scale.setScalar(s); return g;
+  }
+  /* caixa com fachada desenhada na frente e nas laterais */
+  function bloco(w, h, p, cor, frente, lateral) {
+    const pele = (larg, f) => new MeshStandardMaterial({ roughness: 0.85, map: tela(512, Math.round(512 * h / larg), (c, W, H) => { c.fillStyle = cor; c.fillRect(0, 0, W, H); f && f(c, W, H); }) });
+    const l = pele(p, lateral), m = new Mesh(new BoxGeometry(w, h, p), [l, l, fosco(cor, 0.85), fosco(cor, 0.85), pele(w, frente), fosco(cor, 0.85)]); m.position.y = h / 2; m.castShadow = m.receiveShadow = true;
+    const g = new Group(); g.add(m); return g;
+  }
+  /* telhado de duas águas, com a cumeeira paralela à rua */
+  function aguas(w, p, h, y, giro) { const s = new Shape(); s.moveTo(-p * 0.58, 0); s.lineTo(p * 0.58, 0); s.lineTo(0, h); s.closePath(); const g = new ExtrudeGeometry(s, { depth: w * 1.06, bevelEnabled: false }); g.translate(0, 0, -w * 0.53); if (!giro) g.rotateY(Math.PI / 2); return malha(g, mat.telha, 0, y, 0); }
+  function ficus(x, z, s) { const g = new Group(), copa = malha(new SphereGeometry(0.1, 18, 12), fosco("#466E33", 0.95), 0, 0.17, 0); copa.scale.set(1, 0.68, 1); g.add(malha(new CylinderGeometry(0.012, 0.018, 0.13, 8), fosco("#8a6a4a", 0.9), 0, 0.065, 0), copa); g.position.set(x, 0, z); g.scale.setScalar(s); return g; }
+  function balaustrada(w) {
+    const g = new Group(), n = Math.round(w / 0.022); g.add(malha(new BoxGeometry(w, 0.012, 0.018), mat.branco, 0, 0.006, 0), malha(new BoxGeometry(w, 0.012, 0.02), mat.branco, 0, 0.056, 0));
+    for (let i = 0; i < n; i++) g.add(malha(new CylinderGeometry(0.0045, 0.0055, 0.04, 6), azulBarao, -w / 2 + (i + 0.5) * w / n, 0.032, 0));
+    [-1, 0, 1].forEach((k) => g.add(malha(new BoxGeometry(0.022, 0.066, 0.024), mat.branco, k * w / 2, 0.033, 0), malha(new BoxGeometry(0.026, 0.008, 0.028), azulBarao, k * w / 2, 0.07, 0))); return g;
+  }
+  const azulBarao = fosco("#4F78C4", 0.8);
+
   function criarCidade() {
-    const cid = new Group(), predios = [];
+    const cid = new Group(), predios = [], fundo = [];
     const por = (g, x, y, i) => { const e = new Group(); e.position.set(x, y, 0.13); e.add(g); e.userData = { i, x, y }; g.traverse((o) => { o.userData.parada = i; }); cid.add(e); if (i !== undefined) predios[i] = e; else fundo.push(e); };
-    const fundo = [];
-    /* Boqueirão: o encontro de duas serras */
-    const serra = (pts, m) => { const s = new Shape(); s.moveTo(pts[0][0], 0); pts.forEach((p) => s.lineTo(p[0], p[1])); s.lineTo(pts[pts.length - 1][0], 0); return malha(new ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: false }), m); };
-    const verdeClaro = fosco("#3FA56C", 0.9), verdeEsc = fosco("#1F6B45", 0.9);
-    por(serra([[-0.42, 0.12], [-0.3, 0.36], [-0.16, 0.5], [-0.02, 0.42], [0.14, 0.3], [0.34, 0.06]], verdeEsc), -0.44, 0.545);
-    por(serra([[-0.34, 0.08], [-0.16, 0.26], [0.02, 0.44], [0.14, 0.56], [0.28, 0.4], [0.42, 0.16]], verdeClaro), 0.42, 0.56);
-    /* 0 pracinha */
-    const praca = new Group(); praca.add(arvore(-0.15, -0.05, 1.05), arvore(0.15, -0.08, 0.85));
-    const base = malha(new CylinderGeometry(0.21, 0.23, 0.03, 8), mat.ceu, 0, 0.015, 0.06); praca.add(base);
-    const banco = malha(new BoxGeometry(0.2, 0.02, 0.06), mat.amarelo, 0, 0.09, 0.1); const enc = malha(new BoxGeometry(0.2, 0.07, 0.015), mat.amarelo, 0, 0.14, 0.07); praca.add(banco, enc, malha(new BoxGeometry(0.015, 0.07, 0.05), mat.noite, -0.08, 0.055, 0.1), malha(new BoxGeometry(0.015, 0.07, 0.05), mat.noite, 0.08, 0.055, 0.1));
-    const poste = malha(new CylinderGeometry(0.008, 0.01, 0.34, 8), mat.noite, 0.0, 0.17, -0.06); praca.add(poste, malha(new SphereGeometry(0.03, 16, 12), new MeshStandardMaterial({ color: "#fff3c4", emissive: "#ffd34d", emissiveIntensity: 0.6 }), 0, 0.36, -0.06));
-    por(praca, -0.56, -0.34, 0);
-    /* 1 Casa de Cultura */
-    const cc = casa(0.38, 0.3, 0.16, "#FFC70A", (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, 26); c.fillRect(0, H - 20, W, 20); [60, 340].forEach((x) => janela(c, x, H * 0.36, 110, H * 0.4, COR.azul)); c.fillStyle = COR.marinho; c.beginPath(); c.moveTo(206, H); c.lineTo(206, H * 0.42); c.arc(256, H * 0.42, 50, Math.PI, 0); c.lineTo(306, H); c.fill(); });
-    const plat = new Shape(); plat.moveTo(-0.2, 0); plat.lineTo(0.2, 0); plat.lineTo(0.2, 0.05); plat.lineTo(0.1, 0.05); plat.quadraticCurveTo(0, 0.17, -0.1, 0.05); plat.lineTo(-0.2, 0.05); cc.add(malha(new ExtrudeGeometry(plat, { depth: 0.03, bevelEnabled: false }), mat.branco, 0, 0.3, 0.055));
-    por(cc, -0.46, 0.2, 1);
-    /* 2 casa da vizinha */
-    por(casa(0.27, 0.17, 0.18, "#F28C8C", (c, W, H) => { janela(c, 300, H * 0.3, 130, H * 0.36, COR.ceu); c.fillStyle = COR.marinho; c.fillRect(90, H * 0.24, 130, H); c.fillStyle = COR.amarelo; c.fillRect(106, H * 0.32, 60, H); }, 0.11), 0.24, -0.38, 2);
-    /* 3 Biblioteca Municipal */
-    const bib = casa(0.4, 0.27, 0.18, "#F4EFE4", (c, W, H) => { c.fillStyle = COR.azul; c.fillRect(0, 0, W, H * 0.3); c.fillStyle = "#fff"; c.font = "400 62px Anton, sans-serif"; c.textAlign = "center"; c.fillText("BIBLIOTECA", W / 2, H * 0.23); for (let i = 0; i < 4; i++) if (i !== 2) janela(c, 26 + i * 122, H * 0.44, 92, H * 0.34, COR.ceu); c.fillStyle = COR.marinho; c.fillRect(270, H * 0.42, 92, H); });
-    por(bib, 0.42, 0.19, 3);
-    /* 4 rádio */
-    const rad = casa(0.22, 0.16, 0.15, "#8FB4FF", (c, W, H) => { c.fillStyle = COR.marinho; c.fillRect(60, H * 0.36, 130, H); janela(c, 270, H * 0.36, 160, H * 0.34, "#fff"); });
-    const torre = new Group(); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; const p = malha(new CylinderGeometry(0.004, 0.006, 0.42, 6), mat.telha, Math.cos(a) * 0.02, 0.21, Math.sin(a) * 0.02); p.rotation.z = Math.cos(a) * 0.09; p.rotation.x = -Math.sin(a) * 0.09; torre.add(p); }
-    [0.1, 0.2, 0.3].forEach((y) => torre.add(malha(new TorusGeometry(0.038 - y * 0.08, 0.004, 6, 3), mat.telha, 0, y, 0).rotateX(Math.PI / 2)));
-    [0.05, 0.09, 0.13].forEach((r) => torre.add(malha(new TorusGeometry(r, 0.006, 8, 24, Math.PI / 2.4), mat.amarelo, 0, 0.42, 0).rotateZ(-Math.PI / 4.8)));
-    torre.position.set(0.02, 0.16, 0); rad.add(torre); por(rad, 0.68, -0.27, 4);
+
+    /* serra do Boqueirão e açude */
+    const boq = new Group();
+    const norte = relevo(-0.9, -0.05, 0.25, [[-0.9, 0.05], [-0.74, 0.12], [-0.56, 0.25], [-0.38, 0.4], [-0.27, 0.43], [-0.17, 0.33], [-0.05, 0.03]], (x) => clamp((x + 0.62) * 3.4, 0, 1), 3);
+    const sul = relevo(0.07, 0.9, 0.25, [[0.07, 0.03], [0.17, 0.36], [0.27, 0.48], [0.4, 0.49], [0.55, 0.42], [0.7, 0.38], [0.8, 0.25], [0.9, 0.05]], (x) => clamp((0.62 - x) * 2.6, 0.12, 1), 8);
+    const agua = malha(new BoxGeometry(0.3, 0.075, 0.15), new MeshStandardMaterial({ color: "#3E86C6", roughness: 0.18 }), 0.01, 0.0375, -0.055);
+    const par = new Shape(); par.moveTo(-0.045, 0); par.lineTo(0.045, 0); par.lineTo(0.008, 0.09); par.lineTo(-0.008, 0.09); par.closePath();
+    const paredeG = new ExtrudeGeometry(par, { depth: 0.26, bevelEnabled: false }); paredeG.translate(0, 0, -0.13); paredeG.rotateY(Math.PI / 2);
+    boq.add(norte, sul, agua, malha(paredeG, fosco("#C9BBA3", 0.95), 0.01, 0, 0.045));
+    [[0.44, 0.95, 0.4], [0.6, 0.85, 1.2], [0.72, 0.8, 0.1]].forEach(([x, s, r]) => boq.add(cataVento(x, sul.userData.alt(x) - 0.02, -0.015, s, r)));
+    por(boq, 0, 0.45);
+
+    /* igreja matriz de São Sebastião */
+    const mz = new Group(), creme = "#F6E7BC", cremeM = fosco(creme, 0.8);
+    const corpoMz = bloco(0.17, 0.15, 0.2, creme, (c, W, H) => { c.fillStyle = "#fff"; [0, 118, 376, 494].forEach((x) => c.fillRect(x, 0, 18, H)); c.fillStyle = "#6b4a33"; c.beginPath(); c.roundRect(216, H * 0.45, 80, H, [40, 40, 0, 0]); c.fill(); c.beginPath(); c.roundRect(54, H * 0.52, 44, H, [22, 22, 0, 0]); c.roundRect(414, H * 0.52, 44, H, [22, 22, 0, 0]); c.fill(); }, (c, W, H) => { c.fillStyle = "#6b4a33"; for (let i = 0; i < 5; i++) c.fillRect(40 + i * 96, H * 0.35, 34, H * 0.3); });
+    corpoMz.position.z = -0.06; mz.add(corpoMz);
+    const naveT = aguas(0.19, 0.16, 0.06, 0.15, true); naveT.position.z = -0.075; mz.add(naveT);
+    const frontao = new Shape(); frontao.moveTo(-0.088, 0); [[-0.088, 0.02], [-0.068, 0.02], [-0.06, 0.05], [-0.042, 0.055], [-0.036, 0.09], [0.036, 0.09], [0.042, 0.055], [0.06, 0.05], [0.068, 0.02], [0.088, 0.02], [0.088, 0]].forEach((p) => frontao.lineTo(...p));
+    mz.add(malha(new ExtrudeGeometry(frontao, { depth: 0.02, bevelEnabled: false }), cremeM, 0, 0.15, 0.026));
+    const torreMz = bloco(0.062, 0.31, 0.062, creme, (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, H * 0.22, W, 40); c.fillRect(0, H * 0.48, W, 40); c.fillRect(0, 0, 40, H); c.fillRect(W - 40, 0, 40, H); c.fillStyle = "#33415f"; c.beginPath(); c.roundRect(176, H * 0.06, 160, H * 0.13, [80, 80, 0, 0]); c.fill(); c.beginPath(); c.arc(256, H * 0.37, 80, 0, TAU); c.fill(); c.fillStyle = "#6b4a33"; c.beginPath(); c.roundRect(150, H * 0.76, 212, H, [106, 106, 0, 0]); c.fill(); }, (c, W, H) => { c.fillStyle = "#33415f"; c.beginPath(); c.roundRect(176, H * 0.06, 160, H * 0.13, [80, 80, 0, 0]); c.fill(); });
+    torreMz.position.z = 0.03; mz.add(torreMz);
+    const agulha = malha(new ConeGeometry(0.036, 0.13, 4), fosco(creme, 0.8, { flatShading: true }), 0, 0.375, 0.03); agulha.rotation.y = Math.PI / 4; mz.add(agulha);
+    [[-1, 0], [1, 0], [-1, 1], [1, 1]].forEach(([a, b]) => mz.add(malha(new ConeGeometry(0.007, 0.035, 6), mat.branco, a * 0.027, 0.325, 0.003 + b * 0.054)));
+    [-1, 1].forEach((a) => mz.add(malha(new ConeGeometry(0.009, 0.045, 6), mat.branco, a * 0.079, 0.19, 0.036)));
+    mz.add(malha(new BoxGeometry(0.005, 0.042, 0.005), mat.noite, 0, 0.455, 0.03), malha(new BoxGeometry(0.024, 0.005, 0.005), mat.noite, 0, 0.462, 0.03));
+    mz.scale.setScalar(1.12); por(mz, 0.115, -0.07);
+
+    /* casario: telhado de barro, como a cidade vista do alto */
+    const casario = new Group(), tons = ["#F2D9B8", "#E9EDF2", "#F3B9A6", "#CFE0F2", "#F5E6A8", "#DDE8D0"];
+    [[-0.8, 0.17, 0.13, 0.15], [-0.79, -0.06, 0.15, 0.13], [-0.27, -0.03, 0.14, 0.13], [0.8, 0.14, 0.13, 0.15], [0.45, -0.12, 0.15, 0.13], [0.78, -0.05, 0.14, 0.13], [-0.2, -0.45, 0.14, 0.14], [0.5, -0.5, 0.15, 0.13], [-0.05, -0.2, 0.13, 0.13], [-0.16, 0.24, 0.12, 0.13]].forEach(([x, y, w, p], i) => {
+      const cs = bloco(w, 0.075, p, tons[i % 6], (c, W, H) => { c.fillStyle = ["#7a5230", COR.azul, "#fff"][i % 3]; c.fillRect(70, H * 0.3, 80, H); c.fillRect(250, H * 0.32, 90, H * 0.36); c.fillRect(380, H * 0.32, 90, H * 0.36); });
+      cs.add(aguas(w, p, 0.045, 0.075)); cs.position.set(x, 0, -y); casario.add(cs);
+    });
+    por(casario, 0, 0);
+
+    /* 0 pracinha, com a Escola Barão do Rio Branco atrás */
+    const praca = new Group();
+    const esc = bloco(0.36, 0.13, 0.12, "#5B82C6", (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, 16); c.fillRect(0, H * 0.3, W, 8); c.fillRect(0, H * 0.78, W, 8); c.fillStyle = "#F4F1E6"; [40, 410].forEach((x) => c.fillRect(x, H * 0.4, 62, H * 0.34)); c.fillStyle = "#22305e"; c.fillRect(226, H * 0.38, 60, H); }, (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, 24); c.fillStyle = "#F4F1E6"; [80, 220, 360].forEach((x) => c.fillRect(x, H * 0.36, 70, H * 0.36)); });
+    const fr = new Shape(); fr.moveTo(-0.082, 0); fr.lineTo(-0.082, 0.045); fr.lineTo(0, 0.09); fr.lineTo(0.082, 0.045); fr.lineTo(0.082, 0); fr.closePath(); esc.add(malha(new ExtrudeGeometry(fr, { depth: 0.03, bevelEnabled: false }), mat.branco, 0, 0.115, 0.045));
+    const placa = malha(new PlaneGeometry(0.128, 0.04), new MeshStandardMaterial({ roughness: 0.85, map: tela(512, 160, (c, W, H) => { c.fillStyle = "#5B82C6"; c.fillRect(0, 0, W, H); c.fillStyle = "#101c48"; c.textAlign = "center"; c.font = "800 50px 'Montserrat Variable', sans-serif"; c.fillText("ESCOLA BARÃO", W / 2, 70, 480); c.fillText("DO RIO BRANCO", W / 2, 128, 480); }) }), 0, 0.142, 0.0765); placa.castShadow = false; esc.add(placa);
+    esc.position.z = -0.13; praca.add(esc);
+    const chao = malha(new BoxGeometry(0.42, 0.012, 0.21), fosco("#E3D6BC", 0.95), 0, 0.006, 0.08); praca.add(chao);
+    const bf = balaustrada(0.15), bg = balaustrada(0.15), bl = balaustrada(0.19), bm = balaustrada(0.19); bf.position.set(-0.13, 0.01, 0.18); bg.position.set(0.13, 0.01, 0.18); bl.position.set(-0.205, 0.01, 0.085); bl.rotation.y = Math.PI / 2; bm.position.set(0.205, 0.01, 0.085); bm.rotation.y = Math.PI / 2;
+    praca.add(bf, bg, bl, bm, ficus(-0.155, 0.1, 0.6), ficus(0.155, 0.08, 0.66), ficus(-0.225, -0.1, 0.72), ficus(0.225, -0.1, 0.72));
+    praca.add(malha(new BoxGeometry(0.1, 0.01, 0.034), mat.amarelo, 0, 0.045, 0.09), malha(new BoxGeometry(0.1, 0.04, 0.008), mat.amarelo, 0, 0.072, 0.074), malha(new BoxGeometry(0.008, 0.036, 0.028), mat.noite, -0.04, 0.026, 0.09), malha(new BoxGeometry(0.008, 0.036, 0.028), mat.noite, 0.04, 0.026, 0.09));
+    por(praca, -0.56, -0.37, 0);
+
+    /* 1 Casa de Cultura: sobrado ocre de esquina, pilastras e cornijas brancas */
+    const portas = (n) => (c, W, H) => {
+      const v = W / n; for (let i = 0; i < n; i++) { const x = v * (i + 0.5) - v * 0.2; c.fillStyle = "#fff"; c.fillRect(x - 7, H * 0.17, v * 0.4 + 14, H * 0.27); c.fillRect(x - 7, H * 0.6, v * 0.4 + 14, H * 0.4); c.fillStyle = "#D5D3CC"; c.fillRect(x, H * 0.19, v * 0.4, H * 0.24); c.fillRect(x, H * 0.62, v * 0.4, H * 0.38); c.strokeStyle = "#9d9a90"; c.lineWidth = 3; c.beginPath(); c.moveTo(x + v * 0.2, H * 0.19); c.lineTo(x + v * 0.2, H * 0.43); c.moveTo(x + v * 0.2, H * 0.62); c.lineTo(x + v * 0.2, H); c.stroke(); }
+      c.fillStyle = "#fff"; for (let i = 0; i <= n; i++) c.fillRect(clamp(i * v - 9, 0, W - 18), 0, 18, H); c.fillRect(0, 0, W, H * 0.06); c.fillRect(0, H * 0.48, W, H * 0.045);
+    };
+    const cc = bloco(0.36, 0.27, 0.2, "#E9A93C", portas(5), portas(3));
+    cc.add(malha(new BoxGeometry(0.385, 0.014, 0.225), mat.branco, 0, 0.277, 0), malha(new BoxGeometry(0.372, 0.01, 0.212), mat.branco, 0, 0.137, 0), malha(new BoxGeometry(0.36, 0.03, 0.2), fosco("#E9A93C", 0.85), 0, 0.298, 0), malha(new BoxGeometry(0.37, 0.008, 0.21), mat.branco, 0, 0.317, 0));
+    const telhaCC = aguas(0.32, 0.15, 0.03, 0.319); cc.add(telhaCC);
+    const arco = new Shape(); arco.moveTo(-0.07, 0); arco.quadraticCurveTo(-0.045, 0.01, -0.035, 0.032); arco.quadraticCurveTo(0, 0.062, 0.035, 0.032); arco.quadraticCurveTo(0.045, 0.01, 0.07, 0); arco.closePath(); cc.add(malha(new ExtrudeGeometry(arco, { depth: 0.02, bevelEnabled: false }), mat.branco, 0, 0.32, 0.083));
+    [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => cc.add(malha(new SphereGeometry(0.011, 10, 8), mat.branco, a * 0.172, 0.333, b * 0.092)));
+    por(cc, -0.47, 0.13, 1);
+
+    /* 2 casa da vizinha: casa comum, sem copiar nenhuma de verdade */
+    const viz = bloco(0.24, 0.12, 0.17, "#F2A08E", (c, W, H) => { janela(c, 310, H * 0.3, 120, H * 0.36, COR.ceu); c.fillStyle = "#fff"; c.fillRect(84, H * 0.2, 132, H); c.fillStyle = COR.azul; c.fillRect(96, H * 0.26, 108, H); c.fillStyle = COR.marinho; c.fillRect(96, H * 0.26, 46, H); c.fillStyle = "#B4685A"; c.fillRect(0, H * 0.86, 84, H); c.fillRect(216, H * 0.86, W, H); });
+    viz.add(aguas(0.24, 0.17, 0.085, 0.12)); por(viz, 0.24, -0.4, 2);
+
+    /* 3 Biblioteca Municipal: térrea, azul-clara, com o livro aberto na entrada */
+    const bib = new Group(), claroB = "#BFDCF2";
+    const alaE = bloco(0.2, 0.15, 0.16, claroB, (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, 16); c.fillRect(0, 0, 16, H); [0.44, 0.52, 0.6].forEach((y) => { c.fillRect(0, H * y, 130, 14); c.fillRect(382, H * y, 130, 14); }); c.fillRect(120, H * 0.36, 272, 14); c.fillStyle = "#56616e"; c.fillRect(140, H * 0.42, 232, H * 0.24); c.strokeStyle = "#dfe8ee"; c.lineWidth = 4; [0.47, 0.53, 0.59].forEach((y) => { c.beginPath(); c.moveTo(140, H * y); c.lineTo(372, H * y); c.stroke(); }); for (let i = 0; i < 11; i++) for (let j = 0; j < 3; j++) { c.fillStyle = ["#C79A86", "#D9B7A2", "#B98873"][(i * 2 + j) % 3]; c.fillRect(i * 47, H * (0.7 + j * 0.1), 46, H * 0.1 - 1); } }, (c, W, H) => { c.fillStyle = "#C79A86"; c.fillRect(0, H * 0.7, W, H); });
+    alaE.position.set(-0.11, 0, 0);
+    const ent = bloco(0.11, 0.155, 0.12, "#4FA0DE", (c, W, H) => { c.fillStyle = "#56616e"; c.fillRect(40, H * 0.58, 110, H * 0.2); c.fillRect(362, H * 0.58, 110, H * 0.2); c.fillStyle = "#e8eef2"; c.fillRect(190, H * 0.56, 132, H); c.fillStyle = "#fff"; c.fillRect(0, H * 0.48, W, 16); });
+    ent.position.set(0.045, 0, -0.01);
+    const livroP = malha(new PlaneGeometry(0.1, 0.06), new MeshStandardMaterial({ roughness: 0.8, transparent: true, map: tela(512, 300, (c) => { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(20, 60); c.lineTo(250, 30); c.lineTo(250, 240); c.lineTo(20, 260); c.fill(); c.beginPath(); c.moveTo(262, 30); c.lineTo(492, 60); c.lineTo(492, 260); c.lineTo(262, 240); c.fill(); c.fillStyle = COR.marinho; c.font = "400 74px Anton, sans-serif"; c.fillText("BIBLIO", 44, 178); c.fillText("TECA", 292, 178); }) }), 0.045, 0.122, 0.052); livroP.castShadow = false;
+    const alaD = bloco(0.13, 0.125, 0.15, claroB, (c, W, H) => { c.fillStyle = "#fff"; [0, 160, 330, 494].forEach((x) => c.fillRect(x, 0, 18, H)); c.fillRect(0, 0, W, 16); c.fillStyle = "#3a4552"; c.fillRect(48, H * 0.35, 86, H); c.fillStyle = "#e8e4da"; c.fillRect(210, H * 0.32, 92, H * 0.38); });
+    alaD.position.set(0.165, 0, 0); bib.add(alaE, ent, livroP, alaD, ficus(0.27, 0.05, 0.68)); bib.scale.setScalar(1.12); por(bib, 0.47, 0.13, 3);
+
+    /* 4 Rádio Rural */
+    const rad = bloco(0.24, 0.13, 0.15, "#F1EDE2", (c, W, H) => { c.fillStyle = "#12233f"; c.fillRect(0, 0, W, H * 0.34); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = "400 66px Anton, sans-serif"; c.fillText("RÁDIO RURAL", W / 2, H * 0.27, 470); c.fillStyle = "#2B6E8F"; c.fillRect(70, H * 0.48, 100, H); janela(c, 250, H * 0.48, 190, H * 0.28, COR.ceu); });
+    const torre = new Group(); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; const p = malha(new CylinderGeometry(0.004, 0.006, 0.36, 6), mat.telha, Math.cos(a) * 0.02, 0.18, Math.sin(a) * 0.02); p.rotation.z = Math.cos(a) * 0.09; p.rotation.x = -Math.sin(a) * 0.09; torre.add(p); }
+    [0.08, 0.17, 0.26].forEach((y) => torre.add(malha(new TorusGeometry(0.038 - y * 0.08, 0.004, 6, 3), mat.branco, 0, y, 0).rotateX(Math.PI / 2)));
+    [0.04, 0.07, 0.1].forEach((r) => torre.add(malha(new TorusGeometry(r, 0.005, 8, 24, Math.PI / 2.4), mat.amarelo, 0, 0.36, 0).rotateZ(-Math.PI / 4.8)));
+    torre.position.set(0.06, 0.13, -0.03); rad.add(torre); por(rad, 0.7, -0.3, 4);
     cid.userData = { predios, fundo };
     return cid;
   }
