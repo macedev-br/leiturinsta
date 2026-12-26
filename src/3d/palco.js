@@ -268,7 +268,7 @@ function iniciar() {
   const F = null;
   const chaves = {
     rolo: [[-0.42, 0.2, 0, -0.06, 0.42, 0, 0.78], [-0.2, 0.3, -1.2, 0, 1.4, 0, 0], [0.6, -0.6, -1, 0, 1, 0, 0], [-0.05, 0.12, 0, 0, 0.5, 0, 0.82], [-0.4, 0.8, -1, 0, 1.6, 0, 0], F],
-    lapis: [[0.16, -0.14, 0.62, -0.05, 0.3, 0.02, 1.0], [0.7, 0.8, 0, 0, 0, -1.2, 0], [-0.5, -0.02, 0.62, 0.35, 0.2, -0.62, 0.9], [0.6, 0.7, 0, 0, 0, -1.5, 0], F, F],
+    lapis: [[0.23, -0.14, 0.62, -0.05, 0.3, 0.02, 1.0], [0.7, 0.8, 0, 0, 0, -1.2, 0], [-0.5, -0.02, 0.62, 0.35, 0.2, -0.62, 0.9], [0.6, 0.7, 0, 0, 0, -1.5, 0], F, F],
     livro: [[0.5, 0.12, -0.2, -0.05, -0.42, 0, 0.98], [0.5, 0.8, -1, -0.3, -0.4, 0, 0], [-0.2, -0.05, -0.1, -0.42, 0.18, 0.05, 1.02], [-0.5, 0.5, -1, -0.5, 0, 0, 0], [0, -0.22, 0, -0.98, 0, 0, 1.18], [0, 0.7, -1, -1.2, 0, 0, 0]],
     celular: [F, [0.9, -0.7, -1, 0, -1, 0, 0], [0.62, 0.12, 0.35, -0.08, -0.38, -0.08, 0.98], [1, 0.7, 0, 0, -1.4, 0, 0], F, F],
     fita: [F, F, F, [-0.05, 0.12, 0, 0, 0.5, 0, 0.82], F, F],
@@ -292,7 +292,7 @@ function iniciar() {
   function calcular() {
     const v = scrollY + H / 2; let s = 0;
     if (v >= medidas[N_CENAS - 1].c) s = N_CENAS - 1;
-    else for (let i = 0; i < N_CENAS - 1; i++) if (v >= medidas[i].c && v < medidas[i + 1].c) { const t = (v - medidas[i].c) / (medidas[i + 1].c - medidas[i].c); s = i + (W < 832 ? suave(clamp((t - 0.4) / 0.2, 0, 1)) : suave(clamp((t - 0.24) / 0.52, 0, 1))); }
+    else for (let i = 0; i < N_CENAS - 1; i++) if (v >= medidas[i].c && v < medidas[i + 1].c) { const t = (v - medidas[i].c) / (medidas[i + 1].c - medidas[i].c); s = i + (W < 832 ? (t < 0.5 ? 0 : 1) : suave(clamp((t - 0.24) / 0.52, 0, 1))); }
     alvo = menosMovimento.matches ? Math.round(s) : s;
     const dentro = scrollY < medidas[N_CENAS - 1].fim + 40;
     if (dentro !== visivel) { visivel = dentro; canvas.style.visibility = dentro ? "visible" : "hidden"; }
@@ -316,15 +316,14 @@ function iniciar() {
     atual += (alvo - atual) * k; ax += (px - ax) * k * 0.6; ay += (py - ay) * k * 0.6;
     let mexe = Math.abs(alvo - atual) > 0.0004 || Math.abs(px - ax) + Math.abs(py - ay) > 0.002;
     for (let i = 0; i < N_CENAS; i++) { if (!arrasto || arrasto.i !== i) { giros[i] += vel[i] * dt; vel[i] *= Math.exp(-dt * 2.2); if (Math.abs(vel[i]) > 0.02) mexe = true; else vel[i] = 0; if (i === 0 || i === 2 || i === 4) { giros[i] *= Math.exp(-dt * 2.4); if (Math.abs(giros[i]) > 0.002) mexe = true; } } }
-    const s = atual, i = Math.min(Math.floor(s), N_CENAS - 2), f = s - i;
+    const s = atual, i = Math.min(Math.floor(s), N_CENAS - 2), f = W < 832 ? Math.round(s - i) : s - i;
 
     /* posição e tamanho vêm das caixas do HTML */
     const altura = 2 * DIST * Math.tan(MathUtils.degToRad(FOV / 2)), ppu = H / altura;
     const lugar = (n) => { const m = medidas[n], u = unid[n]; return [(m.x - W / 2) / ppu, -(m.y - scrollY - H / 2) / ppu, Math.min(m.w / u[0], m.h / u[1]) / ppu]; };
     const a = lugar(i), b = lugar(i + 1);
-    palco.position.set(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 0); /* no celular, o objeto encolhe na troca de seção para nunca passar por cima do texto */
-    const troca = W < 832 ? Math.max(0.001, Math.pow(Math.abs(2 * f - 1), 0.6)) : 1;
-    palco.scale.setScalar(Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), f)) * troca);
+    palco.position.set(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 0); /* no celular, a troca acontece fora da tela: cada objeto fica preso à própria seção */
+    palco.scale.setScalar(Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), f)));
     palco.rotation.set(ay * 0.09, ax * 0.14, 0);
 
     for (const n in objs) aplicar(n, s);
