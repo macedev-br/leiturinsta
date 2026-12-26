@@ -33,13 +33,12 @@ ok(`${paginas.length} páginas HTML checadas (lang, h1, title, alt, rel, links l
 /* contraste WCAG dos pares principais (texto normal precisa de 4,5; texto grande e componentes, 3) */
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const razao = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-const pares = [["texto claro", "#0D2230", "#F3F5F4", 4.5], ["texto 2 claro", "#3B5264", "#F3F5F4", 4.5], ["texto 2 sobre papel-2", "#3B5264", "#E4EAE8", 4.5],
-  ["texto escuro", "#EDF1EF", "#0A1B26", 4.5], ["texto 2 escuro", "#A9BAC5", "#0A1B26", 4.5], ["texto 2 escuro sobre papel-2", "#A9BAC5", "#122A3A", 4.5],
-  ["botão (tinta sobre amarelo)", "#0D2230", "#F2B300", 4.5], ["foco escuro (amarelo sobre fundo)", "#F2B300", "#0A1B26", 3], ["foco claro (tinta sobre papel)", "#0D2230", "#F3F5F4", 3]];
+const pares = [["branco no marinho", "#FFFFFF", "#07154A", 4.5], ["amarelo no marinho", "#FFC70A", "#07154A", 4.5], ["branco no azul", "#FFFFFF", "#1740DE", 4.5], ["amarelo no azul (título)", "#FFC70A", "#1740DE", 3],
+  ["marinho no amarelo", "#07154A", "#FFC70A", 4.5], ["marinho no papel", "#07154A", "#F4EFE4", 4.5], ["azul no papel", "#1740DE", "#F4EFE4", 4.5], ["dica do campo", "#5A648C", "#FFFFFF", 4.5]];
 for (const [n, a, b, min] of pares) { const r = razao(a, b); (r >= min ? ok : falha)(`contraste ${n}: ${r.toFixed(2)} (mínimo ${min})`); }
 
 /* arquivos essenciais */
-for (const f of ["favicon.svg", "favicon-32.png", "apple-touch-icon.png", "css/site.css", "js/palco.js", "js/site.js", "404.html", "robots.txt", "assets/fonts/bitter-latin-wght.woff", "assets/fonts/bricolage-grotesque-latin-700.woff", "assets/brand/marca.svg"])
+for (const f of ["favicon.svg", "favicon-32.png", "apple-touch-icon.png", "css/site.css", "js/palco.js", "js/site.js", "404.html", "robots.txt", "assets/fonts/anton.woff2", "assets/fonts/montserrat.woff2", "assets/fonts/caveat-brush.woff2", "assets/brand/marca.svg"])
   existsSync(join(DIST, f)) ? null : falha(`falta dist/${f}`);
 ok("arquivos essenciais presentes");
 /* peso total */
