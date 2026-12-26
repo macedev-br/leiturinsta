@@ -81,50 +81,13 @@ const zapUrl = zapOk ? `https://wa.me/${zap}` : "";
 const iconeZap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></svg>';
 
 /* ---------- conteúdo ---------- */
-const reconhecimentos = await lerJSON("reconhecimentos.json");
-const destaques = await lerJSON("destaques.json");
 const textos = await lerJSON("textos.json");
-const insta = await lerJSON("instagram.json");
-const galeria = await lerJSON("galeria.json");
-
-const htmlReconhecimentos = reconhecimentos.map((r, i) => `      <article class="quadro" data-revelar style="--i:${i}">
-        <p class="quadro-ano">${esc(r.ano)}</p>
-        <h3>${esc(r.categoria)}</h3>
-        <p>${esc(r.texto)}</p>
-        <p class="fonte">${esc(r.edicao)}. Fonte: <a href="${esc(r.fonte_url)}" rel="noopener">${esc(r.fonte_nome)}</a></p>
-      </article>`).join("\n");
-
-const htmlDestaques = destaques.map((d, i) => `      <a class="destaque" href="${esc(cfg.instagram_url)}" rel="noopener" data-revelar style="--i:${i}" aria-label="${esc(d)}, destaque no Instagram">${esc(d)}</a>`).join("\n") +
-  `\n      <a class="destaque destaque--perfil" href="${esc(cfg.instagram_url)}" rel="noopener" data-revelar style="--i:${destaques.length}">Abrir o perfil<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;
 
 const itemTexto = (t) => `      <article class="obra">
         <p class="obra-ano">${esc(t.ano)}</p>
         <div><h3>${esc(t.titulo)}</h3><p class="obra-tipo">${esc(t.tipo)}. ${esc(t.detalhe)}</p></div>
         <p class="obra-link"><a href="${esc(t.url)}" rel="noopener">${esc(t.acao)}</a></p>
       </article>`;
-
-/* posts do Instagram (só entram se a imagem existir) */
-const posts = [];
-for (const p of insta.posts || []) {
-  const img = P("assets", "img", "instagram", p.imagem || "");
-  if (!p.imagem || !existsSync(img)) { avisos.push(`instagram.json: imagem "${p.imagem}" não encontrada em assets/img/instagram/. Post ignorado.`); continue; }
-  if (!/^https:\/\/(www\.)?instagram\.com\//.test(p.url || "")) { avisos.push(`instagram.json: url inválida em "${p.imagem}". Post ignorado.`); continue; }
-  posts.push(p);
-}
-const blocoPosts = posts.length
-  ? `    <h3 class="subtitulo" data-revelar>Últimos posts</h3>\n    <div class="posts">\n` + posts.slice(0, 6).map((p, i) => `      <a href="${esc(p.url)}" rel="noopener" data-revelar style="--i:${i}"><img src="assets/img/instagram/${esc(p.imagem)}" alt="${esc(p.alt || "Post do Instagram")}" loading="lazy" decoding="async" width="400" height="400"></a>`).join("\n") + "\n    </div>"
-  : "";
-
-/* galeria de fotos em quadros de filme (só entram fotos que existem) */
-const fotos = [];
-for (const f of galeria.fotos || []) {
-  if (!f.imagem || !existsSync(P("assets", "img", "galeria", f.imagem))) { avisos.push(`galeria.json: imagem "${f.imagem}" não encontrada em assets/img/galeria/. Foto ignorada.`); continue; }
-  if (!f.alt) avisos.push(`galeria.json: "${f.imagem}" está sem alt (descrição). Preencha para leitores de tela.`);
-  fotos.push(f);
-}
-const blocoGaleria = fotos.length
-  ? `    <h3 class="subtitulo" data-revelar>Em cena</h3>\n    <div class="galeria" role="list">\n` + fotos.map((f, i) => `      <figure class="foto" role="listitem" data-revelar style="--i:${i}"><div class="foto-moldura"><img src="assets/img/galeria/${esc(f.imagem)}" alt="${esc(f.alt || "")}" loading="lazy" decoding="async" width="1200" height="800"></div>${f.legenda ? `<figcaption>${esc(f.legenda)}</figcaption>` : ""}</figure>`).join("\n") + "\n    </div>"
-  : "";
 
 /* textos do blog em Markdown */
 const postsMd = [];
@@ -145,7 +108,7 @@ const jsonld = `<script type="application/ld+json">${JSON.stringify({
   address: { "@type": "PostalAddress", addressLocality: "Parelhas", addressRegion: "RN", addressCountry: "BR" },
   alumniOf: "Universidade Federal do Rio Grande do Norte (PROFLETRAS)",
   sameAs: [cfg.instagram_url],
-  award: ["Vencedora nacional, Documentário, 7ª Olimpíada de Língua Portuguesa (2021)", "Vencedora nacional, Crônica, 8ª edição da Olimpíada de Língua Portuguesa (2026)"]
+  award: ["Ouro nacional, Documentário, 7ª Olimpíada de Língua Portuguesa (2021)", "Ouro nacional, Crônica, 8ª Olimpíada de Professores de Língua Portuguesa (2026)"]
 })}</script>`;
 
 /* ---------- limpar dist e copiar ativos ---------- */
@@ -155,7 +118,6 @@ await cp(P("assets", "fonts"), join(DIST, "assets", "fonts"), { recursive: true 
 await cp(P("assets", "brand"), join(DIST, "assets", "brand"), { recursive: true });
 if (existsSync(P("assets", "img"))) await cp(P("assets", "img"), join(DIST, "assets", "img"), { recursive: true });
 if (existsSync(P("public"))) await cp(P("public"), DIST, { recursive: true });
-await writeFile(join(DIST, "assets", "brand", "marca-linha-clara.svg"), marcaLinha.replace(/color="#[0-9A-Fa-f]{6}"/, 'color="#EDF1EF"'));
 for (const [de, para] of [["favicon.svg", "favicon.svg"], ["favicon-32.png", "favicon-32.png"], ["apple-touch-icon.png", "apple-touch-icon.png"]]) {
   if (existsSync(P("assets", "brand", de))) await cp(P("assets", "brand", de), join(DIST, para));
   else avisos.push(`assets/brand/${de} não existe (veja docs/IDENTIDADE.md, seção Ícones).`);
@@ -163,7 +125,7 @@ for (const [de, para] of [["favicon.svg", "favicon.svg"], ["favicon-32.png", "fa
 await writeFile(join(DIST, ".nojekyll"), "");
 
 /* CSS e JS */
-const css = (await Promise.all(["tokens", "base", "paginas"].map((n) => readFile(P("src", "css", n + ".css"), "utf8")))).join("\n")
+const css = (await Promise.all(["base", "historia", "paginas"].map((n) => readFile(P("src", "css", n + ".css"), "utf8")))).join("\n")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "\n").replace(/\n+/g, "\n").replace(/\s*([{};,>])\s*/g, "$1").replace(/;}/g, "}");
 await mkdir(join(DIST, "css"), { recursive: true }); await mkdir(join(DIST, "js"), { recursive: true });
 await writeFile(join(DIST, "css", "site.css"), css);
@@ -173,7 +135,6 @@ const versao = createHash("sha1").update(css + jsHash).digest("hex").slice(0, 8)
 
 /* ---------- páginas ---------- */
 const layout = await readFile(P("src", "templates", "layout.html"), "utf8");
-const palcoTpl = await readFile(P("src", "templates", "palco.html"), "utf8");
 const ano = new Date().getFullYear();
 const anoTxt = cfg.ano_inicio && cfg.ano_inicio < ano ? `${cfg.ano_inicio} a ${ano}` : String(ano);
 
@@ -184,25 +145,22 @@ async function pagina({ saida, profund, meta, corpo, extra = {} }) {
   const raiz = meta.raiz ?? raizDe(profund);
   const vars = {
     ...base, raiz,
-    reconhecimentos_dummy: "",
-    lista_reconhecimentos: htmlReconhecimentos, lista_destaques: htmlDestaques, bloco_posts: blocoPosts, bloco_galeria: blocoGaleria,
     lista_textos: textos.map(itemTexto).join("\n"), lista_textos_home: textos.map(itemTexto).join("\n"),
     lista_posts_blog: postsMd.length ? `<div class="secao"><h2>Textos do blog</h2><ul class="blog">${postsMd.map((p) => `<li><a href="${raiz}textos/${esc(p.slug)}/">${esc(p.titulo)}</a> <span class="meta">${esc(dataBR(p.data))}</span></li>`).join("")}</ul></div>` : "",
     botao_whatsapp: zapOk ? `      <a class="botao botao--linha" href="${zapUrl}" rel="noopener">${iconeZap}WhatsApp</a>` : "",
     rodape_whatsapp: zapOk ? `<li><a href="${zapUrl}" rel="noopener">WhatsApp</a></li>` : "",
-    retrato: existsSync(P("assets", "img", "juliana.jpg")) ? `    <figure class="moldura"><img src="${raiz}assets/img/juliana.jpg" alt="Juliana Dantas" width="800" height="1000" loading="lazy"></figure>` : "",
-    marca_inline: marcaInline("lt-t"), marca_inline_rodape: marcaInline("lt-r"),
+    marca_reserva: marcaInline("lt-h"), marca_inline: marcaInline("lt-t"), marca_inline_rodape: marcaInline("lt-r"),
     ...extra
   };
   const titulo = render(meta.titulo || cfg.nome_marca, vars);
-  vars.titulo_pagina = meta.titulo && !/^Leiturinsta/.test(titulo) ? `${titulo} · ${cfg.nome_marca}` : titulo;
+  vars.titulo_pagina = meta.titulo && !/^Leiturinsta/.test(titulo) ? `${titulo} | ${cfg.nome_marca}` : titulo;
   vars.descricao_pagina = render(meta.descricao || cfg.descricao, vars);
   vars.atual_sobre = meta.id === "sobre" ? ' aria-current="page"' : ""; vars.atual_textos = meta.id === "textos" ? ' aria-current="page"' : "";
   const urlPag = urlSite ? urlSite + saida.replace(/index\.html$/, "").replace(/404\.html$/, "") : "";
   vars.meta_canonico = urlSite && !/404/.test(saida) ? `<link rel="canonical" href="${esc(urlPag)}">\n<meta property="og:url" content="${esc(urlPag)}">` : "";
   vars.meta_imagem = urlSite && imagemOg ? `<meta property="og:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">\n<meta name="twitter:image" content="${esc(urlSite + "assets/brand/" + imagemOg)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Logo do Leiturinsta: rolo de filme, lápis e livro aberto">` : "";
   vars.jsonld = meta.id === "inicio" ? jsonld : "";
-  vars.palco = meta.palco ? render(palcoTpl, vars) : "";
+  vars.palco = meta.palco ? '<canvas id="palco" aria-hidden="true"></canvas>' : "";
   vars.script_palco = meta.palco ? `<script src="${raiz}js/palco.js?v=${versao}" defer></script>` : "";
   vars.conteudo = render(corpo, vars);
   const html = render(layout, vars).replace(/\n{3,}/g, "\n\n");
@@ -221,7 +179,7 @@ for (const arq of await readdir(P("src", "pages"))) {
   else await pagina({ saida: `${nome}/index.html`, profund: 1, meta, corpo });
 }
 for (const p of postsMd) {
-  const corpo = `<div class="envelope pagina"><article class="artigo"><h1>${esc(p.titulo)}</h1><p class="meta">${esc(dataBR(p.data))}${p.etiqueta ? ", " + esc(p.etiqueta) : ""}</p><div class="texto">${p.html}</div><div class="botoes"><a class="botao botao--linha" href="../">Todos os textos</a></div></article></div>`;
+  const corpo = `<section class="ato ato--papel cabeca"><div class="envelope"><article class="artigo"><h1>${esc(p.titulo)}</h1><p class="meta">${esc(dataBR(p.data))}${p.etiqueta ? ", " + esc(p.etiqueta) : ""}</p><div class="texto">${p.html}</div><div class="botoes"><a class="botao botao--linha" href="../">Todos os textos</a></div></article></div></section>`;
   await pagina({ saida: `textos/${p.slug}/index.html`, profund: 2, meta: { titulo: esc(p.titulo).replace(/&quot;/g, '"'), descricao: p.resumo || cfg.descricao, id: "textos" }, corpo });
 }
 
@@ -233,5 +191,5 @@ if (urlSite) {
 } else await writeFile(join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n");
 if (cfg.dominio) await writeFile(join(DIST, "CNAME"), cfg.dominio + "\n");
 
-console.log(`Site gerado em dist/ (${rotas.length} páginas, ${posts.length} posts do Instagram, ${postsMd.length} textos).`);
+console.log(`Site gerado em dist/ (${rotas.length} páginas, ${postsMd.length} textos).`);
 for (const a of avisos) console.warn("AVISO:", a);

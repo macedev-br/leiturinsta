@@ -1,13 +1,11 @@
 ---
 titulo: Textos e publicações de {{nome_pessoa}}
-descricao: Artigos, capítulos e relatos de {{nome_pessoa}}, com link para ler.
+descricao: Artigo, dissertação, capítulo e relato de {{nome_pessoa}}, com link para ler.
 ---
-<div class="envelope pagina">
-  <h1>Textos e publicações</h1>
-  <p class="lide">Relatos, capítulos e artigos assinados por {{nome_pessoa}}, do mais recente para o mais antigo.</p>
-  <div class="obras secao">
+<section class="ato ato--marinho cabeca"><div class="envelope"><h1>Textos e publicações</h1><p class="lide">O que {{nome_pessoa}} escreveu sobre ensinar a ler e a escrever, do mais recente para o mais antigo.</p></div></section>
+<section class="ato ato--papel plano"><div class="envelope">
+  <div class="obras">
 {{{lista_textos}}}
   </div>
 {{{lista_posts_blog}}}
-  <div class="botoes"><a class="botao" href="{{instagram_url}}" rel="noopener">Ler mais no Instagram</a></div>
-</div>
+</div></section>

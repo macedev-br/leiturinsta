@@ -1,59 +1,122 @@
 ---
-titulo: {{nome_marca}}, projeto de leitura e escrita de {{nome_pessoa}}
+titulo: Leiturinsta: o lugar onde você vive merece ser escrito
 descricao: {{descricao}}
 palco: sim
 ---
-<section class="cena hero" data-cena="0" aria-labelledby="h-hero">
+<section class="ato ato--marinho abre" aria-labelledby="h-inicio">
+  <div class="envelope dupla">
+    <div class="fala">
+      <h1 id="h-inicio">O lugar onde você vive merece ser escrito</h1>
+      <p class="lide">Os alunos da professora {{nome_pessoa}} leem, escrevem e filmam Parelhas, no Rio Grande do Norte. Já são <a href="#ouro">dois ouros nacionais</a> na Olimpíada de Língua Portuguesa.</p>
+      <div class="botoes"><a class="botao" href="#videos">Ver os vídeos da turma</a><a class="botao botao--linha" href="{{instagram_url}}" rel="noopener">Seguir no Instagram</a></div>
+    </div>
+    <div class="ancora ancora--abre" data-ancora><div class="reserva">{{{marca_reserva}}}</div></div>
+  </div>
+</section>
+
+<section class="ato ato--papel" id="videos" aria-labelledby="h-2023">
   <div class="envelope">
-    <div class="cena-texto">
-      <h1 id="h-hero"><span class="l"><span>Leitura que empodera.</span></span><span class="l"><span>Escrita que transforma.</span></span></h1>
-      <p class="lide">{{nome_pessoa}} é professora de Língua Portuguesa em Parelhas, no Rio Grande do Norte. Ela coordena o {{nome_marca}}, projeto que nasceu do <em>Cenas em Movimento</em> e põe a voz dos estudantes em cena.</p>
-      <div class="botoes">
-        <a class="botao" href="{{instagram_url}}" rel="noopener">Seguir no Instagram</a>
-        <a class="botao botao--linha" href="#origem">Ver como começou</a>
+    <div class="dupla sala">
+      <div class="fala"><h2 id="h-2023">Sete crônicas, sete filmes de um minuto</h2><p>Em 2023, o 9º ano da Escola Estadual Barão do Rio Branco leu crônicas de Carol Bensimon e gravou a versão de Parelhas para cada uma. O projeto se chamou Cenas em Movimento.</p></div>
+      <div class="ancora ancora--anel" data-ancora><p class="dica">Arraste para girar o filme</p></div>
+      <div class="escolha">
+      <ul class="fichas" aria-label="Escolha um vídeo"><li><button type="button" data-video="0" data-img="{{raiz}}assets/img/cenas/descuidados.svg" aria-pressed="true">Os descuidados 90</button></li><li><button type="button" data-video="1" data-img="{{raiz}}assets/img/cenas/paradoxo.svg" aria-pressed="false">O paradoxo da segurança</button></li><li><button type="button" data-video="2" data-img="{{raiz}}assets/img/cenas/plastico.svg" aria-pressed="false">Menos plástico, mais amor</button></li><li><button type="button" data-video="3" data-img="{{raiz}}assets/img/cenas/tatuagens.svg" aria-pressed="false">Tatuagens para todos</button></li><li><button type="button" data-video="4" data-img="{{raiz}}assets/img/cenas/comprar.svg" aria-pressed="false">Saber o que comprar</button></li><li><button type="button" data-video="5" data-img="{{raiz}}assets/img/cenas/felicidade.svg" aria-pressed="false">A felicidade são os outros</button></li><li><button type="button" data-video="6" data-img="{{raiz}}assets/img/cenas/pedestre.svg" aria-pressed="false">O pedestre</button></li></ul>
+      <div class="painel" aria-live="polite">
+        <article class="video" data-painel-video="0">
+          <img class="video-img" src="{{raiz}}assets/img/cenas/descuidados.svg" alt="Cadeira de barbeiro diante de um espelho, ao lado do poste listrado da barbearia" width="640" height="480" loading="lazy">
+          <div><h3>Os descuidados 90</h3><p>Prédios antigos, a rua do Rio e a Barbearia Centenária. A turma mostrou o que marcou a cidade e hoje não existe mais ou mudou de cara.</p><p class="ficha">Gravado com a disciplina de História</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DFlKFC3Pn6i/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="1" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/paradoxo.svg" alt="Duas senhoras em cadeiras na calçada, com uma terceira cadeira vazia" width="640" height="480" loading="lazy">
+          <div><h3>O paradoxo da segurança</h3><p>Senhoras da cidade contam como era sentar na calçada antes e como é agora. No fim da gravação, elas entram e fecham a porta.</p><p class="ficha">Gravado com a disciplina de Matemática</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DFA3ABuPJrf/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="2" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/plastico.svg" alt="Três potes de plástico reaproveitados, com laços coloridos" width="640" height="480" loading="lazy">
+          <div><h3>Menos plástico, mais amor</h3><p>Uma professora da escola transforma potes usados em potinhos de Natal e entrega aos funcionários.</p><p class="ficha">Gravado com a disciplina de Ciências</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DFv9RSTPBp-/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="3" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/tatuagens.svg" alt="Homem de costas com uma igreja tatuada" width="640" height="480" loading="lazy">
+          <div><h3>Tatuagens para todos</h3><p>Um morador leva Parelhas tatuada no peito e nas costas. O vídeo põe cada desenho ao lado do lugar de verdade.</p><p class="ficha">Gravado com a disciplina de Arte</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DFqxkCgvA1G/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="4" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/comprar.svg" alt="Barraca de feira com tomates, folhas e frutas amarelas" width="640" height="480" loading="lazy">
+          <div><h3>Saber o que comprar</h3><p>Um dia na feira da agricultura familiar, com quem planta e com quem compra.</p><p class="ficha">Gravado com a disciplina de Geografia</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DE7SCzZuzNM/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="5" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/felicidade.svg" alt="Quatro figuras dançando, em traço de pintura rupestre" width="640" height="480" loading="lazy">
+          <div><h3>A felicidade são os outros</h3><p>As danças da comunidade quilombola, as brincadeiras das crianças e as pinturas rupestres, todas falando de alegria.</p><p class="ficha">Gravado com a disciplina de Inglês</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DCmykJPvm7d/" rel="noopener">Assistir</a></div>
+        </article>
+        <article class="video" data-painel-video="6" hidden>
+          <img class="video-img" src="{{raiz}}assets/img/cenas/pedestre.svg" alt="Faixa de pedestre com flores deixadas sobre ela" width="640" height="480" loading="lazy">
+          <div><h3>O pedestre</h3><p>Uma filha joga flores na faixa onde a mãe foi atropelada. O som final é o de um coração batendo.</p><p class="ficha">Gravado com a disciplina de Educação Física</p><a class="botao botao--marinho assistir" href="https://www.instagram.com/leiturinsta/reel/DCKkgt-yrrP/" rel="noopener">Assistir</a></div>
+        </article>
       </div>
-      <p class="hero-info">Vencedora nacional da Olimpíada de Língua Portuguesa em 2021 e em 2026.</p>
+      </div>
     </div>
+    <p class="depois">Com recursos da Lei Paulo Gustavo, os sete vídeos foram relançados para a cidade em 6 de julho de 2024, com cineclube e oficina de roteiro. No mesmo ano, a experiência virou a <a href="https://repositorio.ufrn.br/items/d4a22630-ad04-4560-8102-838800395dc5" rel="noopener">dissertação de mestrado de Juliana na UFRN</a>.</p>
   </div>
 </section>
 
-<div id="origem"></div>
-<section class="cena cena--origem" data-cena="0.35" aria-labelledby="h-o1">
-  <div class="envelope"><div class="cena-texto" data-revelar>
-    <h2 id="h-o1">Cenas em Movimento</h2>
-    <p class="lide">Antes do {{nome_marca}}, houve o Cenas em Movimento, projeto de vídeo-minuto de uma turma de 9º ano da Escola Estadual Barão do Rio Branco, em Parelhas.</p>
-  </div></div>
-</section>
-<section class="cena cena--origem" data-cena="0.75" aria-labelledby="h-o2">
-  <div class="envelope"><div class="cena-texto" data-revelar>
-    <h2 id="h-o2">Do texto para a cena</h2>
-    <p class="lide">Os estudantes leram crônicas de Carol Bensimon, anotaram no diário da turma e transformaram cada texto em vídeo-minuto. A leitura virou roteiro, e o roteiro virou cena.</p>
-  </div></div>
-</section>
-<section class="cena cena--origem" data-cena="1.05" aria-labelledby="h-o3">
-  <div class="envelope"><div class="cena-texto" data-revelar>
-    <h2 id="h-o3">Hoje, {{nome_marca}}</h2>
-    <p class="lide">Os vídeos circularam no Instagram, o projeto cresceu e hoje é o {{nome_marca}}, com a voz dos estudantes em cena. {{nome_pessoa}} coordena.</p>
-  </div></div>
-</section>
-
-<section class="cena" id="trajetoria" data-cena="1.25" aria-labelledby="h-traj">
-  <div class="envelope">
-    <div class="cena-texto" data-revelar>
-      <h2 id="h-traj">Vencedora nacional em 2021 e em 2026</h2>
-      <p>A Olimpíada de Língua Portuguesa reconhece, em todo o país, o trabalho de professores e estudantes de escolas públicas com leitura e escrita. {{nome_pessoa}} participa desde a primeira edição, em 2008.</p>
+<section class="ato ato--azul" id="historia" aria-labelledby="h-2020">
+  <div class="envelope dupla">
+    <div class="fala">
+      <h2 id="h-2020">2020: a sala de aula coube no celular</h2>
+      <p>A história começa na pandemia. Com aula só a distância, a turma passou a ler junto pelo Instagram. O post mais antigo do perfil é de 29 de maio de 2020.</p>
+      <p>Teve resenha, conto de aluno, podcast e conversa on-line com a escritora Alice Vieira. Juliana contou essa fase num <a href="https://editorafamen.com.br/wp-content/uploads/2022/07/E-book-9a-DIREC-2022_Atual.-30.06-.pdf" rel="noopener">capítulo de livro</a>.</p>
     </div>
-    <div class="quadros">
-{{{lista_reconhecimentos}}}
-    </div>
+    <div class="ancora" data-ancora></div>
   </div>
 </section>
 
-<section class="cena carta" id="carta" data-cena="1.38" aria-labelledby="h-carta">
+<section class="ato ato--amarelo" aria-labelledby="h-2021">
+  <div class="envelope dupla">
+    <div class="fala">
+      <h2 id="h-2021">2021: o primeiro ouro veio com uma câmera</h2>
+      <p>Na Escola Estadual Monsenhor Amancio Ramalho, onde Juliana também ensinava, uma turma da 1ª série do ensino médio filmou Parelhas. Um trio foi à comunidade quilombola Boa Vista. Outro contou de onde vem o nome da cidade: das corridas de cavalo lado a lado, em parelhas.</p>
+      <p>O relato de Juliana sobre esse trabalho venceu a etapa nacional da <a href="https://www.itausocial.org.br/noticias/7a-edicao-da-olimpiada-de-lingua-portuguesa-divulga-os-20-vencedores-nacionais/" rel="noopener">7ª Olimpíada de Língua Portuguesa</a>, na categoria Documentário.</p>
+      <p>Ela participa da Olimpíada desde a primeira edição, em 2008, e já tinha sido finalista em 2016, com crônica.</p>
+      <div class="botoes"><a class="botao botao--marinho" href="https://www.instagram.com/leiturinsta/reel/Cz4T5Rsxyf1/" rel="noopener">Ver o filme da Boa Vista</a><a class="botao botao--linha" href="https://www.instagram.com/leiturinsta/reel/CzZheYOufRb/" rel="noopener">Ver o filme da cidade</a></div>
+    </div>
+    <div class="ancora" data-ancora></div>
+  </div>
+</section>
+
+<section class="ato ato--azul" id="cidade" aria-labelledby="h-2026">
+  <div class="envelope dupla dupla--cidade">
+    <div class="fala">
+      <h2 id="h-2026">2026: o 7º ano foi escrever na rua</h2>
+      <p>O tema da Olimpíada era “O lugar onde vivo”. A turma do Barão bateu na porta de uma vizinha, falou na rádio e voltou com crônicas. Toque num lugar para ler o que Juliana escreveu sobre ele.</p>
+      <ol class="paradas">
+          <li><button type="button" data-parada="0" aria-expanded="false" aria-controls="parada-0">Pracinha do Barão</button><p id="parada-0" class="voz" hidden>“que nos ensinou que o comum guarda coisas extraordinárias”</p></li>
+          <li><button type="button" data-parada="1" aria-expanded="false" aria-controls="parada-1">Casa de Cultura</button><p id="parada-1" class="voz" hidden>“que nos fez olhar para o passado e se reconhecer nele”</p></li>
+          <li><button type="button" data-parada="2" aria-expanded="false" aria-controls="parada-2">Casa da vizinha</button><p id="parada-2" class="voz" hidden>“que abriu a porta e nos fez sentir em casa”</p></li>
+          <li><button type="button" data-parada="3" aria-expanded="false" aria-controls="parada-3">Biblioteca Municipal</button><p id="parada-3" class="voz" hidden>“onde as palavras encontraram o caminho até o papel”</p></li>
+          <li><button type="button" data-parada="4" aria-expanded="false" aria-controls="parada-4">Rádio local</button><p id="parada-4" class="voz" hidden>“que fez a voz de um menino chegar a toda a sua comunidade”</p></li>
+      </ol>
+    </div>
+    <div class="ancora ancora--cidade" data-ancora><p class="dica" id="dica-cidade">Toque nas casas da maquete</p></div>
+  </div>
+</section>
+
+<section class="ato ato--marinho ouro" id="ouro" aria-labelledby="h-ouro">
+  <div class="envelope tres">
+    <div class="fala">
+      <h2 id="h-ouro">E terminou com ouro em Brasília</h2>
+      <p>Em 15 de dezembro de 2026, no Ministério da Educação, em Brasília, Juliana recebeu a medalha de ouro nacional em Crônica, na 8ª Olimpíada de Professores de Língua Portuguesa.</p>
+      <p>Foram 7.178 inscrições e 20 premiados. Ela representou o Nordeste na categoria.</p>
+      <p class="voz voz--grande">“Eu subi naquele palco, mas não subi sozinha.”</p>
+      <div class="botoes"><a class="botao" href="https://www.instagram.com/leiturinsta/p/DhEac_mFqxb/" rel="noopener">Ler o post dela</a><a class="botao botao--linha" href="https://anselmosantana.com.br/professora-de-parelhas-vence-olimpiada-nacional-e-ganha-viagem-internacional/" rel="noopener">Ver a notícia</a></div>
+    </div>
+    <div class="ancora ancora--medalha" data-ancora><p class="dica">Medalha ilustrada, arraste para girar</p></div>
+    <img class="recorte" src="{{raiz}}assets/img/fotos/juliana-medalha.webp" alt="Juliana Dantas sorri e segura a medalha de ouro pendurada no pescoço" width="565" height="864" loading="lazy">
+  </div>
+</section>
+
+<section class="ato ato--papel plano" id="carta" aria-labelledby="h-carta">
   <div class="envelope">
-    <div class="cena-texto" data-revelar>
-      <h2 id="h-carta">Uma carta de homenagem</h2>
-      <p>Quando {{nome_pessoa}} recebeu a medalha de ouro de 2026, a escola preparou uma homenagem. Esta carta foi lida para ela durante a cerimônia. Leia como foi escrita, à mão, ou veja a transcrição.</p>
+    <div class="topo-ato">
+      <h2 id="h-carta">A carta que a escola leu para ela</h2>
+      <p>Na homenagem pela medalha, um texto escrito à mão foi lido em voz alta. Se a letra ficar difícil, toque em “Ler transcrito”.</p>
     </div>
     <div class="carta-ctl" role="group" aria-label="Modo de leitura da carta">
       <button type="button" class="carta-bt" data-modo="0" aria-pressed="true">Ler a carta</button>
@@ -83,46 +146,71 @@ palco: sim
       </div></div>
       <span class="carta-barra" aria-hidden="true"></span>
     </div>
-    <p class="fonte carta-nota">Carta lida na homenagem feita pela escola. A transcrição segue o texto como foi escrito.</p>
+    <button type="button" class="botao botao--linha carta-mais" aria-expanded="false" aria-controls="carta-folha">Abrir a carta inteira</button>
+    <p class="ficha">A transcrição segue o texto como foi escrito.</p>
   </div>
 </section>
 
-<section class="cena" id="projeto" data-cena="1.5" aria-labelledby="h-proj">
+<section class="ato ato--amarelo plano" id="sua-vez" aria-labelledby="h-vez">
+  <div class="envelope vez">
+    <div>
+      <h2 id="h-vez">Sua vez: um minuto de crônica</h2>
+      <p>Os alunos contaram Parelhas em um minuto. Conte a sua cidade, qualquer que seja ela. O relógio só começa na primeira letra.</p>
+      <p class="ficha">Não precisa de cadastro. Ninguém lê o seu texto, só se você quiser mostrar.</p>
+    </div>
+    <form class="folha" id="minuto" autocomplete="off">
+      <div class="folha-topo"><p class="tema-texto" id="tema">Que lugar você vê todo dia e nunca contou para ninguém?</p><button type="button" class="elo" id="outro-tema">Outro tema</button></div>
+      <label class="so-leitor" for="cronica">Sua crônica</label>
+      <textarea id="cronica" rows="8" maxlength="900" aria-describedby="tema relogio" placeholder="Comece a escrever"></textarea>
+      <div class="regua" aria-hidden="true"><span id="regua"></span></div>
+      <div class="folha-pe"><p id="relogio" role="status">60 segundos</p>
+        <div class="acoes" id="acoes" hidden><button type="button" class="botao botao--marinho" id="gerar">Baixar para o story</button><button type="button" class="elo" id="copiar">Copiar o texto</button><button type="button" class="elo" id="recomecar">Recomeçar</button></div>
+      </div>
+      <canvas id="story" width="1080" height="1920" hidden></canvas>
+    </form>
+  </div>
+</section>
+
+<section class="ato ato--marinho plano" id="estante" aria-labelledby="h-estante">
+  <div class="envelope estante">
+    <div class="topo-ato">
+      <h2 id="h-estante">Livros que passaram pelo projeto</h2>
+      <p>Às vezes, quem escreveu também aparece para conversar.</p>
+    </div>
+    <div class="prateleira"><ul aria-label="Escolha um livro"><li style="--c:#1740DE;--t:#fff;--a:92%"><button type="button" data-livro="0" aria-pressed="true"><span>Uma estranha na cidade</span></button></li><li style="--c:#C8562B;--t:#fff;--a:78%"><button type="button" data-livro="1" aria-pressed="false"><span>O mistério do 5 estrelas</span></button></li><li style="--c:#FFC70A;--t:#07154A;--a:84%"><button type="button" data-livro="2" aria-pressed="false"><span>Mamãe aprendeu a ler</span></button></li><li style="--c:#F4EFE4;--t:#07154A;--a:74%"><button type="button" data-livro="3" aria-pressed="false"><span>O ninho das traças</span></button></li><li style="--c:#2E8B57;--t:#fff;--a:88%"><button type="button" data-livro="4" aria-pressed="false"><span>O Enigma dos Dados</span></button></li></ul></div>
+    <div class="painel-livro" aria-live="polite">
+        <article data-painel-livro="0"><h3>Uma estranha na cidade</h3><p class="ficha">Carol Bensimon, lido em 2023</p><p>As sete crônicas do Cenas em Movimento saíram deste livro.</p></article>
+        <article data-painel-livro="1" hidden><h3>O mistério do 5 estrelas</h3><p class="ficha">Marcos Rey, resenha de 2023</p><p>Um mensageiro de hotel acha um corpo no quarto 222 e resolve investigar. Resenha no perfil do projeto.</p><a class="elo" href="https://www.instagram.com/leiturinsta/p/CwsXKUTL7Zn/" rel="noopener">Ver no Instagram</a></article>
+        <article data-painel-livro="2" hidden><h3>Mamãe aprendeu a ler</h3><p class="ficha">Luana Tolentino, indicado em 2026</p><p>Dona Nelita se matricula na alfabetização aos 70 anos. É indicação da Juliana no projeto Leituras de Mundo.</p><a class="elo" href="https://www.instagram.com/leiturinsta/reel/DfmU3vjxDQJ/" rel="noopener">Ver no Instagram</a></article>
+        <article data-painel-livro="3" hidden><h3>O ninho das traças</h3><p class="ficha">Jordana Thadei, lido em 2026</p><p>Os alunos leram, conheceram a autora e leram para ela as crônicas que tinham escrito.</p><a class="elo" href="https://www.instagram.com/leiturinsta/p/DgQy_E2mnmK/" rel="noopener">Ver no Instagram</a></article>
+        <article data-painel-livro="4" hidden><h3>O Enigma dos Dados</h3><p class="ficha">Marcos Mota, lido em 2026</p><p>O 7º ano leu a aventura e depois conversou com o autor sobre como ela foi escrita.</p><a class="elo" href="https://www.instagram.com/leiturinsta/reel/Dgx9-TXRMrY/" rel="noopener">Ver no Instagram</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="ato ato--papel plano" id="juliana" aria-labelledby="h-juliana">
+  <div class="envelope quem">
+    <figure class="foto"><img src="{{raiz}}assets/img/fotos/juliana-pulpito.webp" alt="Juliana Dantas fala ao microfone na cerimônia de premiação da Olimpíada, em Brasília" width="694" height="792" loading="lazy"><figcaption>Na premiação da Olimpíada, em Brasília</figcaption></figure>
+    <div class="fala">
+      <h2 id="h-juliana">Quem é Juliana Dantas</h2>
+      <p>Professora de Língua Portuguesa da rede estadual, na Escola Estadual Barão do Rio Branco desde 2 de março de 2009. Mestra em Letras pela UFRN.</p>
+      <p>Dois ouros nacionais na Olimpíada de Língua Portuguesa: em 2021, com filmes sobre Parelhas, e em 2026, com crônicas.</p>
+      <p class="voz voz--grande">“Desde 02/03/2009, florescendo onde Deus me plantou.”</p>
+      <div class="botoes"><a class="botao botao--marinho" href="{{raiz}}sobre/">Conhecer a trajetória</a><a class="botao botao--linha" href="{{raiz}}textos/">Ler as publicações</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ato ato--azul plano convite" id="contato" aria-labelledby="h-contato">
   <div class="envelope">
-    <div class="cena-texto" data-revelar>
-      <h2 id="h-proj">{{nome_marca}}: voz estudantil em cena</h2>
-      <p>No Instagram, o projeto reúne o que as turmas leem, escrevem e apresentam, como a Expo Barão e a Potter Week. Os destaques do perfil mostram por onde começar.</p>
-    </div>
-    <div class="destaques">
-{{{lista_destaques}}}
-    </div>
-{{{bloco_posts}}}
-{{{bloco_galeria}}}
+    <h2 id="h-contato">Fale com a gente pelo Instagram</h2>
+    <p>Para convidar a professora Juliana, propor uma conversa com a turma ou mandar a sua crônica, escreva para o perfil do projeto.</p>
+    <div class="botoes"><a class="botao" href="{{instagram_url}}" rel="noopener">Seguir @{{instagram_usuario}}</a><a class="botao botao--linha" href="{{instagram_mensagem}}" rel="noopener">Mandar mensagem</a>{{{botao_whatsapp}}}</div>
   </div>
 </section>
 
-<section class="cena" id="textos" data-cena="1.72" aria-labelledby="h-txt">
-  <div class="envelope">
-    <div class="cena-texto" data-revelar>
-      <h2 id="h-txt">Textos e publicações</h2>
-      <p>Relatos, capítulos e artigos assinados por {{nome_pessoa}}, com link para ler cada um.</p>
-    </div>
-    <div class="obras" data-revelar>
-{{{lista_textos_home}}}
-    </div>
-    <div class="botoes"><a class="botao botao--linha" href="textos/">Ver todos os textos</a></div>
-  </div>
-</section>
-
-<section class="cena contato" id="contato" data-cena="2" aria-labelledby="h-cont">
-  <div class="envelope"><div class="cena-texto" data-revelar>
-    <h2 id="h-cont">Quer conversar?</h2>
-    <p class="lide">O caminho mais rápido é o Instagram. É lá que o {{nome_marca}} responde.</p>
-    <div class="botoes">
-      <a class="botao" href="{{instagram_mensagem}}" rel="noopener">Mandar mensagem</a>
-      <a class="botao botao--linha" href="{{instagram_url}}" rel="noopener">Ver o perfil</a>
-{{{botao_whatsapp}}}
-    </div>
-    <p class="contato-nota">Parelhas, Rio Grande do Norte.</p>
-  </div></div>
-</section>
+<dialog class="cinema" id="cinema" aria-labelledby="cinema-t">
+  <div class="cinema-topo"><h2 id="cinema-t"></h2><button type="button" class="elo" id="cinema-x">Fechar</button></div>
+  <div class="cinema-tela" id="cinema-tela"></div>
+  <p class="ficha">O vídeo vem do Instagram. <a id="cinema-ig" href="https://www.instagram.com/leiturinsta/" rel="noopener">Abrir lá</a></p>
+</dialog>
