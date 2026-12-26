@@ -279,7 +279,7 @@ function iniciar() {
   const unid = [[2.35, 2.05], [2.15, 1.2], [2.3, 1.75], [2.5, 2.25], [2.3, 1.62], [1.7, 2.4]];
   const N_CENAS = ancoras.length;
 
-  let W = 0, H = 0, medidas = [], alvo = 0, atual = 0, giros = new Array(N_CENAS).fill(0), vel = new Array(N_CENAS).fill(0), px = 0, py = 0, ax = 0, ay = 0;
+  let W = 0, H = 0, medidas = [], alvo = 0, atual = 0, giros = new Array(N_CENAS).fill(0), vel = new Array(N_CENAS).fill(0), inclina = 0, px = 0, py = 0, ax = 0, ay = 0;
   let video = 0, anguloVideo = 0, parada = -1, quad = 0, ultimo = 0, visivel = true, primeira = true, lift = [0, 0, 0, 0, 0];
 
   function medir() {
@@ -315,7 +315,13 @@ function iniciar() {
     const k = primeira || menosMovimento.matches ? 1 : 1 - Math.exp(-dt * 11);
     atual += (alvo - atual) * k; ax += (px - ax) * k * 0.6; ay += (py - ay) * k * 0.6;
     let mexe = Math.abs(alvo - atual) > 0.0004 || Math.abs(px - ax) + Math.abs(py - ay) > 0.002;
-    for (let i = 0; i < N_CENAS; i++) { if (!arrasto || arrasto.i !== i) { giros[i] += vel[i] * dt; vel[i] *= Math.exp(-dt * 2.2); if (Math.abs(vel[i]) > 0.02) mexe = true; else vel[i] = 0; if (i === 0 || i === 2 || i === 4) { giros[i] *= Math.exp(-dt * 2.4); if (Math.abs(giros[i]) > 0.002) mexe = true; } } }
+    /* cenas 0, 2, 3 e 4: o conjunto inteiro gira junto e volta ao lugar, como preso por uma mola.
+       Cenas 1 (rolo de vídeos) e 5 (medalha): giram livres, com embalo. */
+    for (let i = 0; i < N_CENAS; i++) {
+      if (arrasto && arrasto.i === i) continue;
+      if (i === 5) { giros[5] += vel[5] * dt; vel[5] *= Math.exp(-dt * 1.7); if (Math.abs(vel[5]) > 0.03) mexe = true; else { vel[5] = 0; const face = Math.round(giros[5] / Math.PI) * Math.PI, d = face - giros[5]; if (Math.abs(d) > 0.002) { giros[5] += d * k * 0.35; mexe = true; } } }
+      else if (i !== 1 && giros[i]) { giros[i] *= Math.exp(-dt * 5); if (Math.abs(giros[i]) > 0.002) mexe = true; else giros[i] = 0; }
+    }
     const s = atual, i = Math.min(Math.floor(s), N_CENAS - 2), f = W < 832 ? Math.round(s - i) : s - i;
 
     /* posição e tamanho vêm das caixas do HTML */
@@ -324,13 +330,14 @@ function iniciar() {
     const a = lugar(i), b = lugar(i + 1);
     palco.position.set(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 0); /* no celular, a troca acontece fora da tela: cada objeto fica preso à própria seção */
     palco.scale.setScalar(Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), f)));
-    palco.rotation.set(ay * 0.09, ax * 0.14, 0);
+    const mola = (n) => (n === 1 || n === 5 ? 0 : Math.tanh(giros[n] * 0.9) * 0.75) * janelaDe(s, n);
+    const alvoInc = mola(0) + mola(2) + mola(3) + mola(4); inclina += (alvoInc - inclina) * (menosMovimento.matches ? 1 : 1 - Math.exp(-dt * 18));
+    if (Math.abs(alvoInc - inclina) > 0.001) mexe = true;
+    palco.rotation.set(ay * 0.09, ax * 0.14 + inclina, 0);
 
     for (const n in objs) aplicar(n, s);
     const w = (n) => janelaDe(s, n);
-    rolo.userData.giro.rotation.z = -s * 3.2 - giros[0] * 1.2 - giros[3];
-    rolo.rotation.y += giros[0] * w(0) * 0.8; livro.rotation.y += giros[0] * w(0) * 0.5 + giros[2] * w(2) * 0.6; livro.rotation.z += giros[4] * w(4) * 0.55;
-    celular.rotation.y += giros[2] * w(2); lapis.rotation.y += giros[0] * w(0) * 1.4;
+    rolo.userData.giro.rotation.z = -s * 3.2 - inclina * 2.2;
     livro.userData.abrir(lerp(0.52, 1, suave(clamp(s, 0, 1)))); livro.userData.usarMapa(s > 3);
     fita.userData.ate(suave(clamp((s - 2.35) / 0.6, 0, 1)));
 
@@ -363,10 +370,11 @@ function iniciar() {
     a.addEventListener("pointerdown", (e) => { if (e.button) return; arrasto = { i, x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now(), ang: anguloVideo }; vel[i] = 0; try { a.setPointerCapture(e.pointerId); } catch (_) {} a.classList.add("pegou"); });
     a.addEventListener("pointermove", (e) => {
       if (!arrasto || arrasto.i !== i) return; const dx = (e.clientX - arrasto.x) / Math.max(160, medidas[i].w), agora = performance.now();
-      if (i === 1) anguloVideo += dx * 2.2; else { giros[i] += dx * 3.4; vel[i] = dx * 3.4 / Math.max(0.008, (agora - arrasto.t) / 1000) * 0.6; }
+      if (i === 1) anguloVideo += dx * 2.2; else { const passo = dx * (i === 5 ? 4 : 2.4); giros[i] += passo; const v = clamp(passo / Math.max(0.012, (agora - arrasto.t) / 1000), -9, 9); vel[i] = lerp(vel[i], v, 0.35); }
       arrasto.x = e.clientX; arrasto.t = agora; pedir();
     });
     const soltar = (e) => {
+      if (arrasto && arrasto.i === i && performance.now() - arrasto.t > 90) vel[i] = 0;
       if (!arrasto || arrasto.i !== i) return; const clique = Math.hypot(e.clientX - arrasto.x0, e.clientY - arrasto.y0) < 6, puxou = e.clientX - arrasto.x0; arrasto = null; a.classList.remove("pegou");
       if (e.type === "pointercancel") { pedir(); return; }
       if (i === 1) { let n = ((Math.round(-anguloVideo / PASSO) % 7) + 7) % 7; if (clique) { const h = acertar(e, anel.userData.quadros); if (h) n = h.object.userData.video; } else if (n === video && Math.abs(puxou) > 24) n = (video + (puxou < 0 ? 1 : 6)) % 7; document.dispatchEvent(new CustomEvent("video", { detail: n })); }
@@ -378,7 +386,7 @@ function iniciar() {
   });
   document.addEventListener("video", (e) => { video = e.detail; pedir(); });
   document.addEventListener("parada", (e) => { parada = e.detail; pedir(); });
-  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => { px = e.clientX / W * 2 - 1; py = e.clientY / H * 2 - 1; if (visivel && !menosMovimento.matches) pedir(); }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => { if (arrasto || e.pointerType !== "mouse") return; px = e.clientX / W * 2 - 1; py = e.clientY / H * 2 - 1; if (visivel && !menosMovimento.matches) pedir(); }, { passive: true });
   addEventListener("scroll", () => { calcular(); if (visivel) pedir(); }, { passive: true });
   addEventListener("resize", medir);
   new ResizeObserver(medir).observe(document.body);
