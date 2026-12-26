@@ -35,7 +35,7 @@
     $$(".assistir").forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
-        var t = a.closest("article").querySelector("h3").textContent, f = document.createElement("iframe");
+        var t = a.getAttribute("data-titulo") || a.closest("article").querySelector("h3").textContent, f = document.createElement("iframe");
         $("#cinema-t").textContent = t; $("#cinema-ig").href = a.href; f.src = a.href.replace(/\/?$/, "/embed/"); f.title = "Vídeo: " + t; f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true;
         tela.textContent = ""; tela.appendChild(f); cine.showModal();
       });
