@@ -1,6 +1,6 @@
 {
   "name": "leiturinsta",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Site do projeto Leiturinsta, de Juliana Dantas",
@@ -8,9 +8,16 @@
     "build": "node build.mjs",
     "verificar": "node verificar.mjs",
     "servir": "node servir.mjs",
-    "tudo": "node build.mjs && node verificar.mjs && node servir.mjs"
+    "tudo": "node build.mjs && node verificar.mjs && node servir.mjs",
+    "3d": "node tools/empacotar-3d.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "author": "Lucas Emanuel Nóbrega de Macêdo",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
 }
