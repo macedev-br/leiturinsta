@@ -381,7 +381,7 @@ function iniciar() {
   const N_CENAS = ancoras.length;
 
   let W = 0, H = 0, medidas = [], alvo = 0, atual = 0, giros = new Array(N_CENAS).fill(0), vel = new Array(N_CENAS).fill(0), inclina = 0, px = 0, py = 0, ax = 0, ay = 0;
-  let video = 0, anguloVideo = 0, parada = -1, quad = 0, ultimo = 0, visivel = true, primeira = true, lift = [0, 0, 0, 0, 0];
+  let video = 0, anguloVideo = 0, parada = -1, sobre = -1, quad = 0, ultimo = 0, visivel = true, primeira = true, lift = [0, 0, 0, 0, 0];
 
   function medir() {
     W = innerWidth; H = canvas.clientHeight || innerHeight;
@@ -453,7 +453,7 @@ function iniciar() {
       const pop = (n) => suave(clamp((s - 3.42 - n * 0.055) / 0.3, 0, 1)) * (1 - suave(clamp((s - 4.35) / 0.4, 0, 1)));
       const ergue = (e, n, l) => { const p = pop(n); e.rotation.x = p * Math.PI / 2; e.scale.setScalar(Math.max(0.001, 0.5 + 0.5 * p) * (1 + l * 0.2)); e.visible = p > 0.01; };
       cid.userData.fundo.forEach((e, n) => ergue(e, n, 0));
-      cid.userData.predios.forEach((e, n) => { const q = n === parada ? 1 : 0; const dl = q - lift[n]; lift[n] += dl * k * 0.7; if (Math.abs(dl) > 0.004) mexe = true; ergue(e, n + 1, lift[n]); e.position.z = 0.13 + lift[n] * 0.05; });
+      cid.userData.predios.forEach((e, n) => { const q = n === parada ? 1 : n === sobre ? 0.45 : 0; const dl = q - lift[n]; lift[n] += dl * k * 0.7; if (Math.abs(dl) > 0.004) mexe = true; ergue(e, n + 1, lift[n]); e.position.z = 0.13 + lift[n] * 0.05; });
     }
     /* medalha */
     const mc = medalha.userData; mc.corpo.rotation.y = giros[5] * w(5) + (5 - Math.max(s, 4)) * 4 * (s > 4 ? 1 : 0); mc.fitas.visible = s > 4.05;
@@ -470,11 +470,14 @@ function iniciar() {
   ancoras.forEach((a, i) => {
     a.addEventListener("pointerdown", (e) => { if (e.button) return; arrasto = { i, x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now(), ang: anguloVideo }; vel[i] = 0; try { a.setPointerCapture(e.pointerId); } catch (_) {} a.classList.add("pegou"); });
     a.addEventListener("pointermove", (e) => {
+      if (!arrasto && i === 4 && e.pointerType === "mouse") { const h = acertar(e, livro.userData.cidade.userData.predios), n = h && h.object.userData.parada !== undefined ? h.object.userData.parada : -1; if (n !== sobre) { sobre = n; a.style.cursor = n < 0 ? "" : "pointer"; pedir(); } }
       if (!arrasto || arrasto.i !== i) return; const dx = (e.clientX - arrasto.x) / Math.max(160, medidas[i].w), agora = performance.now();
       if (i === 1) anguloVideo += dx * 2.2; else { const passo = dx * (i === 5 ? 4 : 2.4); giros[i] += passo; const v = clamp(passo / Math.max(0.012, (agora - arrasto.t) / 1000), -9, 9); vel[i] = lerp(vel[i], v, 0.35); }
       arrasto.x = e.clientX; arrasto.t = agora; pedir();
     });
+    a.addEventListener("pointerleave", () => { if (i === 4 && sobre >= 0) { sobre = -1; a.style.cursor = ""; pedir(); } });
     const soltar = (e) => {
+      if (arrasto && arrasto.i === i && Math.abs(e.clientX - arrasto.x0) > 12) document.dispatchEvent(new CustomEvent("girou", { detail: i }));
       if (arrasto && arrasto.i === i && performance.now() - arrasto.t > 90) vel[i] = 0;
       if (!arrasto || arrasto.i !== i) return; const clique = Math.hypot(e.clientX - arrasto.x0, e.clientY - arrasto.y0) < 6, puxou = e.clientX - arrasto.x0; arrasto = null; a.classList.remove("pegou");
       if (e.type === "pointercancel") { pedir(); return; }

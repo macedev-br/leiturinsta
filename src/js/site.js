@@ -56,6 +56,19 @@
   paradas.forEach(function (b, i) { b.addEventListener("click", function () { parar(b.getAttribute("aria-expanded") === "true" ? -1 : i, true); }); });
   document.addEventListener("parada", function (e) { parar(e.detail, false); });
 
+  /* ---------- anotações à mão: a seta se desenha ao aparecer e some depois do primeiro uso ---------- */
+  var notas = $$(".nota");
+  if ("IntersectionObserver" in window && !reduz.matches) {
+    var olho = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("espera"); olho.unobserve(e.target); } }); }, { rootMargin: "0px 0px -5% 0px" });
+    notas.forEach(function (n) { n.classList.add("espera"); olho.observe(n); });
+  }
+  function usou(nome) { var n = $(".nota--" + nome); if (n) n.classList.add("usada"); }
+  document.addEventListener("video", function () { usou("filme"); });
+  document.addEventListener("girou", function (e) { usou(e.detail === 5 ? "medalha" : e.detail === 1 ? "filme" : ""); });
+  $$("[data-livro]").forEach(function (b) { b.addEventListener("click", function () { usou("livros"); }); });
+  $$(".carta-bt").forEach(function (b) { b.addEventListener("click", function () { usou("carta"); }); });
+  document.addEventListener("parada", function (e) { if (e.detail >= 0) usou("cidade"); });
+
   /* ---------- carta: uma varredura (--v, de 0 a 1) troca a letra pelo texto ---------- */
   var folha = $("#carta-folha");
   if (folha) {
