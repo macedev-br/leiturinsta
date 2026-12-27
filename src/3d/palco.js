@@ -62,7 +62,7 @@ function iniciar() {
     const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h);
     const t = new CanvasTexture(c); t.colorSpace = cor ? SRGBColorSpace : NoColorSpace; t.anisotropy = 8; return t;
   };
-  const arred = (w, h, r) => { const s = new Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
+  const arred = (w, h, r) => { const s = new Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5 - 0.04); return s; };
   const linhas = (g, x, y, w, n, passo, cor, esp = 5) => { g.strokeStyle = cor; g.lineWidth = esp; g.lineCap = "round"; for (let i = 0; i < n; i++) { const fim = i === n - 1 ? 0.55 : 0.9 + 0.1 * Math.sin(i * 2.3); g.beginPath(); g.moveTo(x, y + i * passo); g.lineTo(x + w * fim, y + i * passo); g.stroke(); } };
 
   /* ---------- rolo de filme ---------- */

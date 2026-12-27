@@ -47,8 +47,11 @@ p+p{margin-top:1rem}
 .botao--marinho{background:var(--marinho);border-color:var(--marinho);color:var(--branco)}
 .botao--marinho:hover{background:var(--azul);border-color:var(--azul);color:var(--branco)}
 .botao svg{width:1.15em;height:1.15em;margin-right:.5em}
-.elo{display:inline-block;background:none;border:0;padding:.5rem 0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;cursor:pointer}
-.elo:hover{text-decoration-thickness:4px}
+.elo{display:inline-flex;align-items:center;min-height:2.75rem;background:none;border:2px solid currentColor;border-radius:.5rem;padding:.4rem 1rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .18s var(--ease),color .18s var(--ease)}
+/* link no meio do texto: negrito e cor, sem sublinhado; o risco só aparece ao passar o mouse ou focar */
+p a:not(.botao):not(.elo){font-weight:700;text-decoration:none;color:var(--link,var(--azul))}
+p a:not(.botao):not(.elo):hover,p a:not(.botao):not(.elo):focus-visible{text-decoration:underline;text-decoration-thickness:2px}
+.elo:hover{background:var(--texto-cor,var(--marinho));color:var(--fundo,var(--papel))}
 
 .topo{position:fixed;inset:0 0 auto;z-index:50;color:var(--branco);--foco:var(--amarelo);transition:background-color .2s var(--ease)}
 /* não pode ser 100% opaca: o Chrome corta o pé do canvas 3D quando há uma faixa opaca fixa por cima */
@@ -75,7 +78,7 @@ p+p{margin-top:1rem}
   html:not(.js) .nav ul{flex-wrap:wrap}
 }
 
-.rodape{position:relative;z-index:2;background:var(--marinho);color:var(--branco);--foco:var(--amarelo);padding-block:3rem}
+.rodape{--link:var(--amarelo);position:relative;z-index:2;background:var(--marinho);color:var(--branco);--foco:var(--amarelo);padding-block:3rem}
 .rodape-in{display:grid;gap:1.25rem}
 .creditos{display:flex;flex-wrap:wrap;gap:.5rem 2rem;max-width:none;font-size:.9375rem}
 .creditos a{font-weight:700}
