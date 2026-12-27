@@ -64,6 +64,9 @@ def laco(y, s, c, c2):
     return f'<g transform="translate(0 {y}) scale({s})"><path d="M-4 4L-30 40L-14 38L-8 48L6 8ZM4 4L30 40L14 38L8 48L-6 8Z" fill="{c2}"/><path d="M0 0C-20-34-66-34-62 0C-60 26-20 22 0 0C20-34 66-34 62 0C60 26 20 22 0 0Z" fill="{c}"/><path d="M-12-2Q-34-16-50-4M12-2Q34-16 50-4" fill="none" stroke="{c2}" stroke-width="4" stroke-linecap="round"/><rect x="-11" y="-13" width="22" height="26" rx="7" fill="{c2}"/></g>'
 
 
+R = '#D23B32'
+
+
 def coracao(x, y, s, c):
     return f'<path transform="translate({x} {y}) scale({s})" d="M0 12C-26-6-14-26 0-12C14-26 26-6 0 12Z" fill="{c}"/>'
 
@@ -75,15 +78,15 @@ def presente(x, y, s, tampa, borda, c1, c2, doce):
     return f'<g transform="translate({x} {y}) scale({s})"><path d="M-52-72H52V-6Q0 8-52-6Z" fill="#F2FBFF" opacity=".9"/>{dentro}<path d="M-52-72H52V-6Q0 8-52-6Z" fill="none" stroke="#8DB9D6" stroke-width="3.5"/>{renda}<path d="M-54-12H54V0Q0 12-54 0Z" fill="{tampa}"/><path d="M-60-98Q0-112 60-98V-72H-60Z" fill="{tampa}"/>{perolas}{laco(-106, .82, c1, c2)}</g>'
 
 
-R = '#D23B32'; RC = '#F48A9A'
+RC = '#F48A9A'
 papeis = ''.join(f'<rect x="{x}" y="{y}" width="54" height="42" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, r, c in ((56, 74, -4, Y), (126, 62, 3, W), (74, 132, 4, C), (470, 66, 4, W), (538, 82, -4, Y), (500, 128, -3, RC)))
 svg('plastico', '#8FCFB2', f'''{papeis}
 <path d="M196 372C196 250 226 214 288 204H352C414 214 444 250 444 372Z" fill="#14296F"/><path d="M288 204L320 246L352 204L340 194H300Z" fill="#3E6FE0"/><path d="M300 178H340V204L320 230L300 204Z" fill="#A9714B"/>
 <path d="M276 138C270 60 370 60 364 138L356 170H284Z" fill="#20161a"/><ellipse cx="320" cy="140" rx="37" ry="44" fill="#B97F57"/><path d="M282 138C280 80 360 80 358 138C346 112 304 104 282 138Z" fill="#20161a"/><g fill="none" stroke="{M}" stroke-width="4"><circle cx="304" cy="142" r="13"/><circle cx="336" cy="142" r="13"/><path d="M317 140h6"/></g><circle cx="304" cy="144" r="3.4" fill="{M}"/><circle cx="336" cy="144" r="3.4" fill="{M}"/><path d="M306 164Q320 176 334 164" fill="none" stroke="#6B2E1E" stroke-width="4" stroke-linecap="round"/>
 <path d="M0 362H640V480H0Z" fill="{R}"/><path d="M0 362H640V374H0Z" fill="#F0665C"/>
-{garrafa(66, 408, .98)}{garrafa(134, 416, .82, 0, V)}
+{garrafa(66, 408, .98)}<g transform="translate(140 414)"><path d="M-27 0V-50L-18-44L-9-50L0-44L9-50L18-44L27-50V0Q0 8-27 0Z" fill="#E4F6FF" opacity=".9" stroke="#5E9CC9" stroke-width="4" stroke-linejoin="round"/>{coracao(-9, -16, .8, R)}{coracao(10, -18, .8, Y)}<g transform="translate(4 -72) rotate(13)"><path d="M-27 0L-18-7L-9 0L0-7L9 0L18-7L27 0V-14C27-42 10-48 10-66V-76H-10V-66C-10-48-27-42-27-14Z" fill="#E4F6FF" opacity=".9" stroke="#5E9CC9" stroke-width="4" stroke-linejoin="round"/><rect x="-13" y="-92" width="26" height="17" rx="4" fill="{A}"/></g></g>
 <g transform="translate(176 432) rotate(-14)"><path d="M0 0L64-13M0-13L64 0" stroke="#DCE4F2" stroke-width="7" stroke-linecap="round"/><circle cx="-11" cy="3" r="11" fill="none" stroke="{Y}" stroke-width="6"/><circle cx="-11" cy="-17" r="11" fill="none" stroke="{Y}" stroke-width="6"/></g>
-{presente(320, 420, 1.22, "#B3202A", "#fff", Y, "#E09A00", (RC, Y, A))}
+{presente(326, 420, 1.2, "#B3202A", "#fff", Y, "#E09A00", (RC, Y, A))}
 <path d="M214 262C188 320 214 340 268 300" fill="none" stroke="#14296F" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 262C452 320 426 340 372 300" fill="none" stroke="#14296F" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 326L276 292M414 326L364 292" stroke="#B97F57" stroke-width="26" stroke-linecap="round"/><path d="M276 292L292 286M364 292L348 286M278 300L294 298M362 300L346 298" stroke="#B97F57" stroke-width="11" stroke-linecap="round"/>
 {presente(470, 412, .74, RC, "#fff", W, "#F9C9D1", (R, Y))}{presente(574, 420, .8, A, Y, R, "#8F1A20", (Y, RC))}''')
 
@@ -109,10 +112,10 @@ def matriz(parede, linha, vao, esp=4):
 TI = '#17306E'
 onda = lambda y, x0, x1: f'<path d="M{x0} {y}' + ''.join('q8-9 16 0t16 0' for _ in range((x1 - x0) // 32)) + '"/>'
 porticos = ''.join(f'<path d="M{x} {y}V{y-28}"/>' for x, y in ((-26, 0), (-13, 0), (0, 0), (13, 0), (26, 0)))
-svg('tatuagens', '#D8C8AE', f'''<path d="M0 0H640V480H0Z" fill="#CDBB9E"/><path d="M470 0H478V480H470Z" fill="#B7A483"/>
+svg('tatuagens', '#D8C8AE', f'''<path d="M0 0H640V480H0Z" fill="#CDBB9E"/>
 <path d="M112 480C120 330 104 250 146 176C176 126 246 112 286 96V20H394V96C434 112 520 122 556 170C610 240 606 350 622 480Z" fill="#A86C46"/>
-<path d="M286 60V96C300 122 380 122 394 96V60Z" fill="#8C5535"/><path d="M280 0H400V40C396 84 364 98 340 98C316 98 284 84 280 40Z" fill="#B0744D"/><path d="M280 14C288 40 300 30 318 30H362C380 30 392 40 400 14V44C396 90 366 106 340 106C314 106 284 90 280 44Z" fill="#6E6A68"/><path d="M322 46H358" stroke="#7a3b2b" stroke-width="7" stroke-linecap="round"/>
-<path d="M232 134Q292 146 330 138M350 138Q388 146 448 134" fill="none" stroke="#8C5535" stroke-width="6" stroke-linecap="round"/><path d="M340 160V480" stroke="#8C5535" stroke-width="5" opacity=".6"/><path d="M190 336Q262 372 330 326" fill="none" stroke="#8C5535" stroke-width="7" stroke-linecap="round"/>
+<path d="M286 60V96C300 122 380 122 394 96V60Z" fill="#8C5535"/><path d="M280 0H400V40C396 84 364 98 340 98C316 98 284 84 280 40Z" fill="#B0744D"/><path d="M292 0C292 34 304 32 320 28H360C376 32 388 34 388 0L396 40C390 80 364 92 340 92C316 92 290 80 284 40Z" fill="#6E6A68"/><path d="M322 46H358" stroke="#7a3b2b" stroke-width="7" stroke-linecap="round"/>
+<path d="M232 134Q292 146 330 138M350 138Q388 146 448 134" fill="none" stroke="#8C5535" stroke-width="6" stroke-linecap="round"/><path d="M190 336Q262 372 330 326" fill="none" stroke="#8C5535" stroke-width="7" stroke-linecap="round"/>
 <path d="M526 236C512 300 520 400 516 480H622C606 350 610 240 556 170Z" fill="#99603C"/><path d="M526 236C512 300 520 400 516 480" fill="none" stroke="#7D4A2D" stroke-width="6" stroke-linecap="round"/>
 <g transform="translate(432 0)"><path d="M-88 318C-98 236-70 172 0 166C70 172 92 240 82 318C64 372 26 392 0 392C-30 392-70 372-88 318Z" fill="#7FA3A6" opacity=".62"/>
 <path d="M-88 296C-76 262-56 238-38 246C-26 252-16 270-8 284M8 284C20 246 36 222 54 232C70 242 80 268 84 296" fill="{TI}" fill-opacity=".42" stroke="{TI}" stroke-width="4" stroke-linejoin="round"/>
